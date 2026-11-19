@@ -33,7 +33,8 @@ Deschideți adresa afișată în terminal, de obicei `http://localhost:5173`.
 - [x] Stage 4: React components rendered from data
 - [x] Stage 5: Local state and events
 - [x] Stage 6: Loading data from a mock API
-- [ ] Stage 7: Form and validation
+- [x] Stage 7: form and validation
+- [ ] Stage 8: routing and detail page
 
 ## Tabel de verificare - Etapa 1
 
@@ -168,3 +169,38 @@ Jurnalul AI pentru Etapa 6 este în `ai-log/etapa-06.md`.
 - [x] S6-R5 fetch apare doar în api.js, iar adresa API-ului se citește din variabila de mediu.
 - [x] S6-R6 README-ul conține secțiunea etapei, iar ai-log/etapa-06.md este completat.
 - [x] S6-R7 Commit-ul Stage 6 este publicat pe GitHub.
+
+## Stage 7: form and validation
+Tasks can be added from the page. The form is controlled and validated,
+and every change (add, toggle, delete) goes to the API before it shows up
+in the list.
+
+## Status
+- [x] Stage 6: data from a mock API
+- [x] Stage 7: form and validation
+- [ ] Stage 8: routing and detail page
+
+Jurnalul AI pentru Etapa 7 este în `ai-log/etapa-07.md`.
+
+## Tabel de verificare - Etapa 7
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S7-R1 | controlled form: value + onChange on every field | [TraseuForm.jsx](frontend/src/components/TraseuForm.jsx#L55-L105) | read |
+| S7-R2 | empty title shows an error, nothing is sent | [TraseuForm.jsx](frontend/src/components/TraseuForm.jsx#L19-L24) | submit empty, watch Network |
+| S7-R3 | added item shows in the list and survives refresh | [App.jsx](frontend/src/App.jsx#L41-L44), [api.js](frontend/src/api.js#L21-L23) | add, refresh |
+| S7-R4 | toggle and delete survive refresh | [App.jsx](frontend/src/App.jsx#L46-L65) | toggle/delete, refresh |
+| S7-R5 | button disabled while sending, form cleared only on success | [TraseuForm.jsx](frontend/src/components/TraseuForm.jsx#L26-L52) | –delay 3000; stop API and submit |
+| S7-R6 | tw.json and the data-testid attributes from table 7.3 | [tw.json](tw.json), [TraseuCard.jsx](frontend/src/components/TraseuCard.jsx) | querySelectorAll in the console |
+| S7-R7 | README Stage 7 section + AI log | [README.md](README.md#stage-7-form-and-validation), [ai-log/etapa-07.md](ai-log/etapa-07.md) | read |
+| S7-R8 | commit “Stage 7” pushed | link to the commit | commit history |
+
+## Lista de verificare - Etapa 7
+- [x] S7-R1 Formularul este controlat: fiecare câmp are value și onChange.
+- [x] S7-R2 Câmpul gol produce un mesaj de eroare și nu se trimite nicio cerere.
+- [x] S7-R3 Elementul adăugat apare în listă și rămâne după reîncărcarea paginii.
+- [x] S7-R4 Bifarea și ștergerea rămân după reîncărcarea paginii.
+- [x] S7-R5 Butonul este dezactivat în timpul trimiterii, iar formularul se golește doar dacă salvarea a reușit.
+- [x] S7-R6 Fișierul tw.json există în rădăcina repository-ului, iar elementele din tabelul 7.3 au atributele data-testid.
+- [x] S7-R7 README-ul conține secțiunea etapei, iar ai-log/etapa-07.md este completat.
+- [x] S7-R8 Commit-ul Stage 7 este publicat pe GitHub.

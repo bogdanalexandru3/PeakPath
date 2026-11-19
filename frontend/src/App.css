@@ -1,370 +1,1343 @@
+/* ==========================================================================
+   Stiluri aplicație PeakPath
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 :root {
-    --bg-color: #f1f7f3;
-    --text-color: #17271f;
-    --card-bg: #ffffff;
-    --primary-color: #047857;
-    --primary-hover: #065f46;
-    --border-color: #d3e2d8;
-    --focus-ring: #34d399;
-    --badge-usor: #0284c7;
-    --badge-mediu: #b45309;
-    --badge-dificil: #be123c;
-    --text-white: #ffffff;
-    --muted: #4b6356;
-    --error-bg: #fdf2f8;
-    --error-border: #fbcfe8;
+    /* Tipografie */
+    --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Mod Luminos */
+    --bg-color: #F4F1EA;
+    --text-color: #1A252C;
+    --text-muted: #64748B;
+    --card-bg: #FFFFFF;
+    --panel-bg: rgba(255, 255, 255, 0.92);
+    --border-color: rgba(30, 41, 59, 0.12);
+    --border-focus: #F97316;
+
+    /* Accente */
+    --accent-orange: #F97316;
+    --accent-orange-hover: #EA580C;
+    --pine-emerald: #10B981;
+    --pine-emerald-hover: #059669;
+
+    /* Badge-uri Dificultate */
+    --badge-usor: #0284C7;
+    --badge-mediu: #D97706;
+    --badge-dificil: #DC2626;
+
+    /* Stări de sistem */
+    --error-color: #DC2626;
+    --error-bg: #FEF2F2;
+    --error-border: #FECACA;
+    --info-color: #0284C7;
+
+    /* Umbre carduri */
+    --card-shadow: 0 4px 20px -2px rgba(26, 37, 44, 0.06), 0 2px 6px -1px rgba(26, 37, 44, 0.04);
+    --card-hover-shadow: 0 14px 30px -4px rgba(249, 115, 22, 0.12), 0 4px 10px -2px rgba(26, 37, 44, 0.06);
+
+    /* Polaroid Card Paletă (Gri Cald / Ardezie) */
+    --polaroid-bg: #EAE7E0;
+    --polaroid-border: #D6D2C7;
+    --polaroid-photo-bg: #D4D0C5;
+    --polaroid-shadow: 0 6px 18px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+    --polaroid-hover-shadow: 0 14px 28px rgba(0, 0, 0, 0.14), 0 3px 8px rgba(0, 0, 0, 0.08);
+
+    /* Textură fundal */
+    --topo-pattern-opacity: 0.045;
+    --topo-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Cg fill='none' stroke='%231e293b' stroke-width='1.2' opacity='0.7'%3E%3Cpath d='M0,45 C200,15 200,75 400,45 C600,15 600,75 800,45' /%3E%3Cpath d='M0,110 C200,80 200,140 400,110 C600,80 600,140 800,110' /%3E%3Cpath d='M0,175 C200,145 200,205 400,175 C600,145 600,205 800,175' /%3E%3Cpath d='M0,240 C200,210 200,270 400,240 C600,210 600,270 800,240' /%3E%3Cpath d='M0,305 C200,275 200,335 400,305 C600,275 600,335 800,305' /%3E%3Cpath d='M0,370 C200,340 200,400 400,370 C600,340 600,400 800,370' /%3E%3C/g%3E%3Cg fill='none' stroke='%231e293b' stroke-width='0.7' stroke-dasharray='5 5' opacity='0.35'%3E%3Cpath d='M0,77 C200,47 200,107 400,77 C600,47 600,107 800,77' /%3E%3Cpath d='M0,142 C200,112 200,172 400,142 C600,112 600,172 800,142' /%3E%3Cpath d='M0,207 C200,177 200,237 400,207 C600,177 600,237 800,207' /%3E%3Cpath d='M0,272 C200,242 200,302 400,272 C600,242 600,302 800,272' /%3E%3Cpath d='M0,337 C200,307 200,367 400,337 C600,307 600,367 800,337' /%3E%3C/g%3E%3C/svg%3E");
 }
 
+/* Mod Întunecat */
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --bg-color: #071812;
-        --text-color: #e2f3e9;
-        --card-bg: #10251c;
-        --primary-color: #34d399;
-        --primary-hover: #10b981;
-        --border-color: #234635;
-        --focus-ring: #6ee7b7;
-        --badge-usor: #0f9f8f;
-        --badge-mediu: #f59e0b;
-        --badge-dificil: #fb7185;
-        --muted: #95b3a4;
-        --error-bg: #3b1d2e;
-        --error-border: #6b2a4a;
+        --bg-color: #0B1114;
+        --text-color: #F1F5F9;
+        --text-muted: #94A3B8;
+        --card-bg: #121C21;
+        --panel-bg: rgba(18, 28, 33, 0.88);
+        --border-color: rgba(255, 255, 255, 0.08);
+
+        --accent-orange: #F97316;
+        --accent-orange-hover: #FB923C;
+        --pine-emerald: #10B981;
+        --pine-emerald-hover: #34D399;
+
+        --badge-usor: #0284C7;
+        --badge-mediu: #D97706;
+        --badge-dificil: #DC2626;
+
+        --error-color: #F87171;
+        --error-bg: rgba(220, 38, 38, 0.12);
+        --error-border: rgba(248, 113, 113, 0.25);
+        --info-color: #38BDF8;
+
+        --card-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.55), 0 2px 8px -1px rgba(0, 0, 0, 0.35);
+        --card-hover-shadow: 0 16px 36px -4px rgba(249, 115, 22, 0.15), 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+
+        /* Polaroid Card Paletă (Ardezie / Gri Tactic) */
+        --polaroid-bg: #1B242A;
+        --polaroid-border: #2B3842;
+        --polaroid-photo-bg: #10171B;
+        --polaroid-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+        --polaroid-hover-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 4px 10px rgba(0, 0, 0, 0.45);
+
+        --topo-pattern-opacity: 0.04;
+        --topo-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2' opacity='0.7'%3E%3Cpath d='M0,45 C200,15 200,75 400,45 C600,15 600,75 800,45' /%3E%3Cpath d='M0,110 C200,80 200,140 400,110 C600,80 600,140 800,110' /%3E%3Cpath d='M0,175 C200,145 200,205 400,175 C600,145 600,205 800,175' /%3E%3Cpath d='M0,240 C200,210 200,270 400,240 C600,210 600,270 800,240' /%3E%3Cpath d='M0,305 C200,275 200,335 400,305 C600,275 600,335 800,305' /%3E%3Cpath d='M0,370 C200,340 200,400 400,370 C600,340 600,400 800,370' /%3E%3C/g%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.7' stroke-dasharray='5 5' opacity='0.35'%3E%3Cpath d='M0,77 C200,47 200,107 400,77 C600,47 600,107 800,77' /%3E%3Cpath d='M0,142 C200,112 200,172 400,142 C600,112 600,172 800,142' /%3E%3Cpath d='M0,207 C200,177 200,237 400,207 C600,177 600,237 800,207' /%3E%3Cpath d='M0,272 C200,242 200,302 400,272 C600,242 600,302 800,272' /%3E%3Cpath d='M0,337 C200,307 200,367 400,337 C600,307 600,367 800,337' /%3E%3C/g%3E%3C/svg%3E");
     }
 }
 
 :root[data-theme="dark"] {
-    --bg-color: #071812;
-    --text-color: #e2f3e9;
-    --card-bg: #10251c;
-    --primary-color: #34d399;
-    --primary-hover: #10b981;
-    --border-color: #234635;
-    --focus-ring: #6ee7b7;
-    --badge-usor: #0f9f8f;
-    --badge-mediu: #f59e0b;
-    --badge-dificil: #fb7185;
-    --muted: #95b3a4;
-    --error-bg: #3b1d2e;
-    --error-border: #6b2a4a;
+    --bg-color: #0B1114;
+    --text-color: #F1F5F9;
+    --text-muted: #94A3B8;
+    --card-bg: #121C21;
+    --panel-bg: rgba(18, 28, 33, 0.88);
+    --border-color: rgba(255, 255, 255, 0.08);
+
+    --accent-orange: #F97316;
+    --accent-orange-hover: #FB923C;
+    --pine-emerald: #10B981;
+    --pine-emerald-hover: #34D399;
+
+    --badge-usor: #0284C7;
+    --badge-mediu: #D97706;
+    --badge-dificil: #DC2626;
+
+    --error-color: #F87171;
+    --error-bg: rgba(220, 38, 38, 0.12);
+    --error-border: rgba(248, 113, 113, 0.25);
+    --info-color: #38BDF8;
+
+    --card-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.55), 0 2px 8px -1px rgba(0, 0, 0, 0.35);
+    --card-hover-shadow: 0 16px 36px -4px rgba(249, 115, 22, 0.15), 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+
+    /* Polaroid Card Paletă (Ardezie / Gri Tactic) */
+    --polaroid-bg: #1B242A;
+    --polaroid-border: #2B3842;
+    --polaroid-photo-bg: #10171B;
+    --polaroid-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+    --polaroid-hover-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 4px 10px rgba(0, 0, 0, 0.45);
+
+    --topo-pattern-opacity: 0.04;
+    --topo-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2' opacity='0.7'%3E%3Cpath d='M0,45 C200,15 200,75 400,45 C600,15 600,75 800,45' /%3E%3Cpath d='M0,110 C200,80 200,140 400,110 C600,80 600,140 800,110' /%3E%3Cpath d='M0,175 C200,145 200,205 400,175 C600,145 600,205 800,175' /%3E%3Cpath d='M0,240 C200,210 200,270 400,240 C600,210 600,270 800,240' /%3E%3Cpath d='M0,305 C200,275 200,335 400,305 C600,275 600,335 800,305' /%3E%3Cpath d='M0,370 C200,340 200,400 400,370 C600,340 600,400 800,370' /%3E%3C/g%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.7' stroke-dasharray='5 5' opacity='0.35'%3E%3Cpath d='M0,77 C200,47 200,107 400,77 C600,47 600,107 800,77' /%3E%3Cpath d='M0,142 C200,112 200,172 400,142 C600,112 600,172 800,142' /%3E%3Cpath d='M0,207 C200,177 200,237 400,207 C600,177 600,237 800,207' /%3E%3Cpath d='M0,272 C200,242 200,302 400,272 C600,242 600,302 800,272' /%3E%3Cpath d='M0,337 C200,307 200,367 400,337 C600,307 600,367 800,337' /%3E%3C/g%3E%3C/svg%3E");
 }
 
-button {
-    width: 100%;
-    padding: 0.8rem;
-    background-color: var(--primary-color);
-    color: var(--text-white);
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
-}
-
-.card {
-    background: linear-gradient(145deg, var(--card-bg), color-mix(in srgb, var(--card-bg), var(--primary-color) 7%));
-    padding: 1.5rem;
-    border-radius: 14px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    border-color: var(--primary-color);
-    box-shadow: 0 12px 30px color-mix(in srgb, var(--primary-color), transparent 82%);
-}
-
-.badge {
-    padding: 0.3rem 0.6rem;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: bold;
-    color: var(--text-white);
-}
-
-.badge-usor { background-color: var(--badge-usor); }
-.badge-mediu { background-color: var(--badge-mediu); }
-.badge-dificil { background-color: var(--badge-dificil); }
-
-.empty {
-    display: block;
-    text-align: center;
-    font-style: italic;
-    opacity: 0.7;
-    padding: 2rem;
-}
-
-/* Reset si stiluri de bază */
+/* ==========================================================================
+   Reset & Fundal Topografic
+   ========================================================================== */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+html,
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background:
-        radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--primary-color), transparent 88%), transparent 42rem),
-        var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-    min-height: 100vh;
+    overflow-x: hidden;
+    width: 100%;
 }
 
-/* Header */
-header {
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    background-image: var(--topo-pattern);
+    background-repeat: repeat;
+    color: var(--text-color);
+    line-height: 1.55;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.mono {
+    font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.app-header {
+    position: relative;
     text-align: center;
-    padding: 2.5rem 1rem;
-    background: linear-gradient(120deg, #071812, #0e3b2b 58%, #065f46);
-    color: #fff;
-    margin-bottom: 2rem;
-    border-bottom: 1px solid rgba(110, 231, 183, 0.35);
-    box-shadow: 0 12px 36px rgba(8, 20, 38, 0.2);
+    padding: 3.5rem 1.5rem 3.5rem;
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(249, 115, 22, 0.16), transparent 60%),
+        linear-gradient(180deg, rgba(11, 17, 20, 1) 0%, rgba(11, 17, 20, 0.94) 55%, rgba(11, 17, 20, 0.5) 80%, rgba(11, 17, 20, 0) 100%);
+    color: #F1F5F9;
+    border-bottom: none;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+:root[data-theme="light"] .app-header {
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(249, 115, 22, 0.10), transparent 60%),
+        linear-gradient(180deg, #1E293B 0%, rgba(30, 41, 59, 0.90) 55%, rgba(30, 41, 59, 0.45) 80%, rgba(244, 241, 234, 0) 100%);
+}
+
+/* Titlu & Logo Creastă */
+.header-title-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-bottom: 0.3rem;
+}
+
+.peak-logo-icon {
+    width: 36px;
+    height: 36px;
+    color: #F1F5F9;
+    flex-shrink: 0;
 }
 
 .app-header h1 {
-    font-size: clamp(2rem, 5vw, 2.8rem);
-    letter-spacing: 0.04em;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 3.4rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    background: linear-gradient(180deg, #FFFFFF 30%, #CBD5E1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.app-header > p {
-    color: #d5e7f2;
+.header-subtitle {
+    font-size: 0.98rem;
+    color: #94A3B8;
+    font-weight: 500;
+    max-width: 500px;
+    margin: 0 auto 1.5rem;
 }
 
-.app-header .app-count {
-    display: inline-block;
-    margin-top: 0.85rem;
-    padding: 0.35rem 0.85rem;
-    border: 1px solid rgba(110, 231, 183, 0.35);
+/* Comutator temă (Soare / Lună) */
+.theme-toggle {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.95rem;
     border-radius: 999px;
-    background: rgba(7, 17, 31, 0.35);
-    color: #d1fae5;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(15, 23, 42, 0.55);
+    color: #F1F5F9;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Layout principal: o singura coloana în Etapa 3 */
+.theme-toggle:hover {
+    background: rgba(249, 115, 22, 0.2);
+    border-color: var(--accent-orange);
+    transform: translateY(-1px);
+}
+
+.theme-toggle-icon {
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Bara de Statistici (Mini-Panou Monospace cu Bară de Progres)
+   ========================================================================== */
+.stats-dashboard {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.65rem;
+}
+
+.stat-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #94A3B8;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.stat-value.orange-accent {
+    color: var(--accent-orange);
+}
+
+.stat-value.emerald-accent {
+    color: var(--pine-emerald);
+}
+
+.stat-divider {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 1.1rem;
+    font-family: var(--font-mono);
+}
+
+.stat-badge {
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--pine-emerald);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+/* Bară de progres */
+.progress-bar-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10B981 0%, #34D399 100%);
+    border-radius: 999px;
+    transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ==========================================================================
+   Layout Principal: 2 Coloane (Sticky Form pe Desktop)
+   ========================================================================== */
 .container {
-    max-width: 1000px;
-    margin: 24px auto;
-    padding: 0 16px;
+    max-width: 1240px;
+    margin: 32px auto 60px;
+    padding: 0 20px;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
 }
 
-/* Panoul cu date */
+/* Panouri */
 .panel {
-    background-color: color-mix(in srgb, var(--card-bg), transparent 8%);
-    padding: 1.5rem;
+    background-color: var(--panel-bg);
+    padding: 1.85rem;
     border-radius: 18px;
     border: 1px solid var(--border-color);
-    height: fit-content;
-    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(12px);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
+.trails-list {
+    min-width: 0;
+}
+
+.form-panel {
+    position: sticky;
+    top: 24px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-header-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: grid;
+    place-content: center;
+    background: rgba(249, 115, 22, 0.12);
+    color: var(--accent-orange);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    flex-shrink: 0;
+}
+
+.panel-header h2,
 .panel h2 {
-    margin-bottom: 1.25rem;
-    letter-spacing: 0.01em;
-}
-
-/* Formular */
-.input-group, .checkbox-group {
-    margin-bottom: 1rem;
-}
-
-label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-}
-
-input[type="text"], select {
-    width: 100%;
-    padding: 0.8rem;
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    background-color: var(--bg-color);
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     color: var(--text-color);
 }
 
-/* Accesibilitate: Focus vizibil la navigarea cu tasta TAB */
-input:focus, select:focus, button:focus {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
+.panel-subtitle {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
-.checkbox-group {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.checkbox-group label {
-    margin-bottom: 0;
-}
-
-button {
-    width: 100%;
-    padding: 0.8rem;
-    background: linear-gradient(120deg, var(--primary-color), var(--primary-hover));
-    color: white;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: bold;
-    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-}
-
-button:hover {
-    filter: brightness(1.08);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 18px color-mix(in srgb, var(--primary-color), transparent 72%);
-}
-
-/* Carduri (Lista de elemente) */
-.trails-list h2 { margin-bottom: 1rem; }
-
-.cards-container {
+/* ==========================================================================
+   Formular Controlat Adăugare Traseu
+   ========================================================================== */
+.task-form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    list-style: none;
+    gap: 1.25rem;
 }
 
-.card-header {
+.input-field-group {
     display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.input-field-group label {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.5rem;
-    gap: 1rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-color);
 }
 
-.trail-main {
+.field-required {
+    color: var(--accent-orange);
+    font-weight: 900;
+}
+
+.field-optional {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+}
+
+/* Inputuri cu micro-iconițe integrate */
+.input-with-icon {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    min-width: 0;
-    margin-bottom: 0;
-    font-weight: inherit;
-    cursor: pointer;
 }
 
-.trail-main input {
+.input-icon {
+    position: absolute;
+    left: 14px;
     width: 18px;
     height: 18px;
-    flex-shrink: 0;
-    accent-color: var(--primary-color);
-    cursor: pointer;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: color 0.2s ease;
 }
 
-.card-actions {
+.input-with-icon input[type="text"] {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.65rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.input-with-icon input[type="text"]::placeholder {
+    color: var(--text-muted);
+    opacity: 0.65;
+}
+
+/* Focus */
+input[type="text"]:focus,
+select:focus,
+button:focus-visible {
+    outline: none;
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
+}
+
+.input-with-icon input[type="text"]:focus + .input-icon,
+.input-with-icon:focus-within .input-icon {
+    color: var(--accent-orange);
+}
+
+/* Selector Dificultate */
+.segmented-control {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border-color);
+}
+
+:root[data-theme="dark"] .segmented-control {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .segmented-control {
+        background: rgba(0, 0, 0, 0.35);
+    }
+}
+
+.segmented-btn {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-}
-
-/* Stilizarea cardului 'Parcurs' (elementul taiat/estompat) */
-.card.completed h3 {
-    text-decoration: line-through;
-    opacity: 0.6;
-}
-
-.card.completed {
-    border-left: 5px solid var(--primary-color);
-}
-
-/* Etichete (Badges) */
-.badge-usor { background-color: var(--badge-usor); }
-.badge-mediu { background-color: var(--badge-mediu); }
-.badge-dificil { background-color: var(--badge-dificil); }
-
-.btn-danger {
-    width: auto;
-    padding: 6px 12px;
-    border: 1px solid var(--badge-dificil);
-    border-radius: 8px;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.65rem 0.4rem;
+    border: 1px solid transparent;
+    border-radius: 9px;
     background: transparent;
-    color: var(--badge-dificil);
-    font: inherit;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: color 0.2s ease, background 0.2s ease;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.btn-danger:hover {
-    background: var(--badge-dificil);
-    color: var(--text-white);
-    filter: brightness(1.12);
+.segmented-btn:hover {
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.segmented-btn.active {
+    background: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border-color: var(--border-color);
+}
+
+.segmented-btn.segmented-usor.active .segmented-symbol { color: var(--badge-usor); }
+.segmented-btn.segmented-mediu.active .segmented-symbol { color: var(--badge-mediu); }
+.segmented-btn.segmented-dificil.active .segmented-symbol { color: var(--badge-dificil); }
+
+.segmented-symbol {
+    font-size: 0.75rem;
+}
+
+/* Select nativ */
+.tactical-select {
+    width: 100%;
+    margin-top: 0.45rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Banner de Eroare */
+.error-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: var(--error-color);
+}
+
+.error-banner .error {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Buton Salvare */
+.btn-rescue-orange {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.95rem 1.4rem;
+    background: linear-gradient(135deg, var(--accent-orange) 0%, #EA580C 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px -2px rgba(249, 115, 22, 0.4);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-rescue-orange:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px -2px rgba(249, 115, 22, 0.52);
+}
+
+.btn-rescue-orange:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.task-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
     transform: none;
     box-shadow: none;
 }
 
-.app-header {
-    position: relative;
+.task-form input[aria-invalid="true"] {
+    border-color: var(--error-color);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
 }
 
-.theme-toggle {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    width: auto;
-    padding: 6px 12px;
-    border: 1px solid rgba(110, 231, 183, 0.65);
+/* ==========================================================================
+   Secțiuni Trasee & Piste de derulare orizontală (Polaroid Gallery)
+   ========================================================================== */
+.polaroid-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    width: 100%;
+}
+
+.polaroid-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.section-title-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.orange-bullet {
+    background-color: var(--accent-orange);
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.7);
+}
+
+.emerald-bullet {
+    background-color: var(--pine-emerald);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+}
+
+.section-title-bar h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-color);
+    letter-spacing: -0.01em;
+}
+
+.section-count {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* Pista de scroll orizontal */
+.polaroid-scroll-track {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 4px 18px 4px;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.polaroid-scroll-track:focus-visible {
+    outline: 1px dashed var(--accent-orange);
+    border-radius: 8px;
+}
+
+/* Scrollbar personalizat modern */
+.polaroid-scroll-track::-webkit-scrollbar {
+    height: 7px;
+}
+
+.polaroid-scroll-track::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.08);
     border-radius: 999px;
-    background: rgba(7, 17, 31, 0.28);
-    color: #fff;
-    font: inherit;
-    font-size: 0.9rem;
+}
+
+:root[data-theme="dark"] .polaroid-scroll-track::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .polaroid-scroll-track::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.06);
+    }
+}
+
+.polaroid-scroll-track::-webkit-scrollbar-thumb {
+    background: rgba(249, 115, 22, 0.45);
+    border-radius: 999px;
+    transition: background 0.2s ease;
+}
+
+.polaroid-scroll-track::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-orange);
+}
+
+.polaroid-section-parcurse .polaroid-scroll-track::-webkit-scrollbar-thumb {
+    background: rgba(16, 185, 129, 0.5);
+}
+
+.polaroid-section-parcurse .polaroid-scroll-track::-webkit-scrollbar-thumb:hover {
+    background: var(--pine-emerald);
+}
+
+.polaroid-scroll-track {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(249, 115, 22, 0.45) transparent;
+}
+
+.polaroid-section-parcurse .polaroid-scroll-track {
+    scrollbar-color: rgba(16, 185, 129, 0.5) transparent;
+}
+
+.cards-container.polaroid-row {
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: max-content;
+    min-width: 100%;
+}
+
+/* ==========================================================================
+   Cardul Tip Polaroid (Format dreptunghiular clasic: înălțime > lățime, nuanță gri)
+   ========================================================================== */
+.polaroid-card {
+    flex: 0 0 220px;
+    width: 220px;
+    height: 335px;
+    box-sizing: border-box;
+    background: var(--polaroid-bg);
+    border: 1px solid var(--polaroid-border);
+    border-radius: 10px;
+    padding: 10px 10px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--polaroid-shadow);
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    position: relative;
+    scroll-snap-align: start;
+}
+
+.polaroid-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--polaroid-hover-shadow);
+    border-color: rgba(249, 115, 22, 0.45);
+}
+
+.polaroid-card.polaroid-parcurs:hover {
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+/* Chenar subtil indicator stare */
+.polaroid-card.polaroid-planificat {
+    border-top: 3px solid var(--accent-orange);
+}
+
+.polaroid-card.polaroid-parcurs {
+    border-top: 3px solid var(--pine-emerald);
+}
+
+/* Fereastra Foto a Polaroidului */
+.polaroid-photo {
+    width: 100%;
+    height: 152px;
+    background: var(--polaroid-photo-bg);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.polaroid-photo-art {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+}
+
+.polaroid-mountain-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.polaroid-photo-overlay {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+}
+
+/* Badge Dificultate cu Simbol Marcaj Montan */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    -webkit-text-stroke: 0.75px #000000;
+    paint-order: stroke fill;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.badge-usor { background-color: var(--badge-usor); }
+.badge-mediu { background-color: var(--badge-mediu); }
+.badge-dificil { background-color: var(--badge-dificil); }
+
+.trail-mark-symbol {
+    font-size: 0.75rem;
+    -webkit-text-stroke: 0px;
+}
+
+/* Ștampilă discretă de stare */
+.expedition-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    background: rgba(16, 185, 129, 0.9);
+    color: #FFFFFF;
+    border: 1px solid rgba(16, 185, 129, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.waypoint-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    background: rgba(249, 115, 22, 0.9);
+    color: #FFFFFF;
+    border: 1px solid rgba(249, 115, 22, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Marginea Inferioară a Polaroidului ("Chin") */
+.polaroid-chin {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 10px;
+    min-height: 0;
+}
+
+.polaroid-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.polaroid-card .trail-title-text {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text-color);
+    line-height: 1.28;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+}
+
+.polaroid-masiv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.polaroid-actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--polaroid-border);
+}
+
+/* Checkbox circular tip waypoint */
+.polaroid-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     cursor: pointer;
+    min-width: 0;
+    user-select: none;
 }
 
-.theme-toggle:hover {
-    background: rgba(110, 231, 183, 0.18);
+.polaroid-toggle-label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    background-color: var(--card-bg);
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    margin: 0;
 }
 
-@media (max-width: 700px) {
+.polaroid-toggle-label input[type="checkbox"]:hover {
+    border-color: var(--pine-emerald);
+    transform: scale(1.1);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.polaroid-toggle-label input[type="checkbox"]:checked {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    border-color: #10B981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+}
+
+.polaroid-toggle-label input[type="checkbox"]::before {
+    content: "";
+    width: 8px;
+    height: 4.5px;
+    border-left: 2px solid #FFFFFF;
+    border-bottom: 2px solid #FFFFFF;
+    transform: rotate(-45deg) translate(0.5px, -0.5px) scale(0);
+    transition: transform 0.15s ease-in-out;
+}
+
+.polaroid-toggle-label input[type="checkbox"]:checked::before {
+    transform: rotate(-45deg) translate(0.5px, -0.5px) scale(1);
+}
+
+.toggle-status-text {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.polaroid-parcurs .toggle-status-text {
+    color: var(--pine-emerald);
+}
+
+/* Buton Ștergere: Ghost discret cu micro-iconiță coș */
+.btn-ghost-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn-ghost-delete:hover {
+    color: var(--error-color);
+    background: rgba(220, 38, 38, 0.1);
+    border-color: rgba(220, 38, 38, 0.25);
+}
+
+.btn-ghost-delete:hover .delete-icon {
+    transform: scale(1.15);
+}
+
+/* Card Gol Placeholder */
+.polaroid-empty-card {
+    border-style: dashed;
+    background: rgba(0, 0, 0, 0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+:root[data-theme="dark"] .polaroid-empty-card {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .polaroid-empty-card {
+        background: rgba(255, 255, 255, 0.02);
+    }
+}
+
+.polaroid-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    color: var(--text-muted);
+}
+
+.polaroid-empty-content .empty-icon {
+    font-size: 2.2rem;
+    opacity: 0.85;
+}
+
+.polaroid-empty-content p {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.polaroid-empty-content .empty-sub {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+}
+
+/* Mesaje de stare */
+.empty {
+    display: block;
+    text-align: center;
+    font-family: var(--font-body);
+    font-style: italic;
+    color: var(--text-muted);
+    padding: 3rem 1.5rem;
+    border: 2px dashed var(--border-color);
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--info-color);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 0;
+}
+
+.loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-color);
+    border-top-color: var(--accent-orange);
+    border-radius: 50%;
+    animation: slow-rotate 0.8s linear infinite;
+}
+
+.loading-spinner-btn {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #FFFFFF;
+    border-radius: 50%;
+    animation: slow-rotate 0.8s linear infinite;
+    display: inline-block;
+}
+
+.error {
+    color: var(--error-color);
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Responsive Design & Breakpoints
+   ========================================================================== */
+
+/* Tabletă & Ecrane Medii (Sub 960px): Trecere la 1 singură coloană */
+@media (max-width: 960px) {
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 720px;
+        margin: 24px auto 50px;
+        padding: 0 16px;
+        gap: 24px;
+    }
+
+    .form-panel {
+        position: static;
+    }
+
+    .panel {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+}
+
+/* Mobil Mare & Tablete Mici (Sub 640px) */
+@media (max-width: 640px) {
+    .container {
+        padding: 0 12px;
+        gap: 18px;
+        margin: 16px auto 36px;
+    }
+
+    .panel {
+        padding: 1.25rem 1rem;
+        border-radius: 14px;
+    }
+
+    .panel-header {
+        margin-bottom: 1.15rem;
+        padding-bottom: 0.65rem;
+    }
+
+    .panel-header-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .panel-header h2,
+    .panel h2 {
+        font-size: 1.15rem;
+    }
+
     .app-header {
         padding: 4rem 1rem 2rem;
     }
 
+    .peak-logo-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .app-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .header-subtitle {
+        font-size: 0.88rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .stats-dashboard {
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+    }
+
+    .stat-value {
+        font-size: 1.1rem;
+    }
+
+    .polaroid-sections {
+        gap: 1.75rem;
+    }
+
+    .section-title-bar h3 {
+        font-size: 0.96rem;
+    }
+
+    .polaroid-scroll-track {
+        padding: 8px 2px 14px 2px;
+    }
+
+    .cards-container.polaroid-row {
+        gap: 14px;
+    }
+
+    .polaroid-card {
+        flex: 0 0 210px;
+        width: 210px;
+        height: 325px;
+        padding: 8px 8px 14px 8px;
+    }
+
+    .polaroid-photo {
+        height: 145px;
+    }
+
+    .segmented-btn {
+        font-size: 0.76rem;
+        padding: 0.55rem 0.25rem;
+    }
+
+    .btn-rescue-orange {
+        padding: 0.85rem 1.1rem;
+        font-size: 0.86rem;
+    }
+}
+
+/* Mobil Mic (Sub 440px) */
+@media (max-width: 440px) {
+    .app-header {
+        padding: 3.5rem 0.85rem 1.6rem;
+    }
+
     .theme-toggle {
         top: 10px;
-        right: 12px;
+        right: 10px;
+        padding: 0.35rem 0.65rem;
     }
 
-    .card {
-        padding: 1.15rem;
+    .theme-toggle span:not(.theme-toggle-icon) {
+        display: none;
     }
 
-    .card-header {
-        align-items: flex-start;
+    .header-title-row {
+        gap: 0.5rem;
     }
 
-    .card-actions {
-        flex-wrap: wrap;
-        justify-content: flex-end;
+    .peak-logo-icon {
+        width: 26px;
+        height: 26px;
     }
-}
 
-/* Regula Media pentru ecrane sub 700px */
-@media (max-width: 700px) {
-    .container {
-        grid-template-columns: 1fr;
+    .app-header h1 {
+        font-size: 1.85rem;
     }
-}
 
-/* Etapa 6: stări de încărcare și de eroare */
-.info {
-    color: var(--muted);
-}
+    .stats-dashboard {
+        padding: 0.65rem 0.75rem;
+    }
 
-.error {
-    color: var(--badge-dificil);
-    background: var(--error-bg);
-    border: 1px solid var(--error-border);
-    border-radius: 8px;
-    padding: 10px 12px;
+    .stats-row {
+        gap: 0.3rem;
+    }
+
+    .stat-label {
+        font-size: 0.56rem;
+        letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+        font-size: 0.95rem;
+    }
+
+    .stat-divider {
+        font-size: 0.8rem;
+    }
+
+    .stat-badge {
+        font-size: 0.7rem;
+        padding: 0.12rem 0.35rem;
+    }
+
+    .panel {
+        padding: 1.1rem 0.85rem;
+    }
+
+    .polaroid-card {
+        flex: 0 0 195px;
+        width: 195px;
+        height: 315px;
+    }
+
+    .polaroid-photo {
+        height: 138px;
+    }
+
+    .polaroid-card .trail-title-text {
+        font-size: 0.9rem;
+    }
+
+    .segmented-control {
+        gap: 3px;
+        padding: 3px;
+    }
+
+    .segmented-btn {
+        font-size: 0.7rem;
+        padding: 0.48rem 0.15rem;
+        gap: 0.2rem;
+    }
+
+    .btn-rescue-orange {
+        font-size: 0.8rem;
+        padding: 0.8rem 0.9rem;
+    }
 }
