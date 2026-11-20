@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Stiluri Modul: NotFoundPage (404 Traseu Pierdut)
+   ========================================================================== */
+
+.container {
+    max-width: 600px;
+    margin: 40px auto 60px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem 2rem;
+}
+
+.icon {
+    font-size: 3.5rem;
+    opacity: 0.85;
+}
+
+.code {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent-orange);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    background: rgba(249, 115, 22, 0.12);
+    border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+.backBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 10px;
+    background: var(--accent-orange);
+    color: #FFFFFF;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.backBtn:hover {
+    background: var(--accent-orange-hover);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4);
+}

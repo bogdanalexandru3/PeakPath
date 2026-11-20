@@ -19,6 +19,10 @@ export function fetchTrasee() {
   return request("/trasee");
 }
 
+export function fetchTraseu(id) {
+  return request(`/trasee/${id}`);
+}
+
 export function createTraseu(traseu) {
   return request("/trasee", { method: "POST", body: JSON.stringify(traseu) });
 }
@@ -36,6 +40,7 @@ export function deleteTraseu(id) {
 
 // Aliasuri compatibile
 export const fetchTasks = fetchTrasee;
+export const fetchTask = fetchTraseu;
 export const createTask = createTraseu;
 export const updateTask = updateTraseu;
 export const deleteTask = deleteTraseu;

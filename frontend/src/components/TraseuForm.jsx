@@ -1,18 +1,14 @@
 import { useState } from "react";
-
-const DIFICULTATI = [
-  { value: "ușor", label: "Ușor", symbol: "●", hint: "Traseu accesibil" },
-  { value: "mediu", label: "Mediu", symbol: "▲", hint: "Diferență de nivel medie" },
-  { value: "dificil", label: "Dificil", symbol: "◼", hint: "Creastă / expus" },
-];
-
-const TITLU_MAX = 100;
+import { DIFICULTATI, TITLU_MAX } from "../constants.js";
+import styles from "./TraseuForm.module.css";
 
 // Formular controlat: state-ul React este sursa de adevăr pentru câmpuri
 export default function TraseuForm({ onAdd }) {
   const [titlu, setTitlu] = useState("");
   const [masiv, setMasiv] = useState("");
   const [dificultate, setDificultate] = useState("mediu");
+  const [durata, setDurata] = useState("");
+  const [echipament, setEchipament] = useState("");
   const [eroare, setEroare] = useState("");
   const [trimite, setTrimite] = useState(false);
 
@@ -39,11 +35,15 @@ export default function TraseuForm({ onAdd }) {
         titlu: titlu.trim(),
         masiv: masiv.trim() || "Munții Bucegi",
         dificultate,
+        durata: durata.trim() || "4 — 6 ore",
+        echipament: echipament.trim() || "Bocanci de munte, trusă prim-ajutor, apă",
         parcurs: false,
       });
       setTitlu("");
       setMasiv("");
       setDificultate("mediu");
+      setDurata("");
+      setEchipament("");
     } catch (err) {
       setEroare(err.message);
     } finally {
@@ -52,16 +52,16 @@ export default function TraseuForm({ onAdd }) {
   }
 
   return (
-    <form className="task-form expedition-form" onSubmit={handleSubmit} noValidate data-testid="form">
+    <form className={`task-form ${styles.form}`} onSubmit={handleSubmit} noValidate data-testid="form">
       {/* Câmp Titlu cu micro-iconiță de traseu */}
-      <div className="input-field-group">
+      <div className={styles.fieldGroup}>
         <label htmlFor="input-titlu">
           <span>Denumire Traseu</span>
-          <span className="field-required">*</span>
+          <span className={styles.required}>*</span>
         </label>
-        <div className="input-with-icon">
+        <div className={styles.inputWithIcon}>
           <svg
-            className="input-icon"
+            className={styles.inputIcon}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -85,14 +85,14 @@ export default function TraseuForm({ onAdd }) {
       </div>
 
       {/* Câmp Masiv Montan cu micro-iconiță de pin topo */}
-      <div className="input-field-group">
+      <div className={styles.fieldGroup}>
         <label htmlFor="input-masiv">
           <span>Masiv Montan</span>
-          <span className="field-optional">(opțional)</span>
+          <span className={styles.optional}>(opțional)</span>
         </label>
-        <div className="input-with-icon">
+        <div className={styles.inputWithIcon}>
           <svg
-            className="input-icon"
+            className={styles.inputIcon}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -114,27 +114,27 @@ export default function TraseuForm({ onAdd }) {
         </div>
       </div>
 
-      {/* Selector Dificultate - Segmented Control Tactic & Select compatibil */}
-      <div className="input-field-group">
+      {/* Selector Dificultate - Segmented Control & Select compatibil */}
+      <div className={styles.fieldGroup}>
         <label htmlFor="input-dificultate">
           <span>Grad de Dificultate</span>
         </label>
 
         {/* Segmented control vizual tactic */}
-        <div className="segmented-control" role="radiogroup" aria-label="Grad de dificultate">
+        <div className={styles.segmentedControl} role="radiogroup" aria-label="Grad de dificultate">
           {DIFICULTATI.map((d) => {
             const isSelected = dificultate === d.value;
             return (
               <button
                 type="button"
                 key={d.value}
-                className={`segmented-btn segmented-${d.value}${isSelected ? " active" : ""}`}
+                className={`${styles.segmentedBtn}${isSelected ? ` ${styles.segmentedBtnActive}` : ""}`}
                 onClick={() => setDificultate(d.value)}
                 role="radio"
                 aria-checked={isSelected}
               >
-                <span className="segmented-symbol" aria-hidden="true">{d.symbol}</span>
-                <span className="segmented-label">{d.label}</span>
+                <span className={styles.segmentedSymbol} aria-hidden="true">{d.symbol}</span>
+                <span>{d.label}</span>
               </button>
             );
           })}
@@ -143,7 +143,7 @@ export default function TraseuForm({ onAdd }) {
         {/* Element select nativ pentru verificare automată și accesibilitate */}
         <select
           id="input-dificultate"
-          className="tactical-select"
+          className={styles.tacticalSelect}
           value={dificultate}
           onChange={(e) => setDificultate(e.target.value)}
           data-testid="form-dificultate"
@@ -156,9 +156,68 @@ export default function TraseuForm({ onAdd }) {
         </select>
       </div>
 
+      {/* Câmp Durată Estimată */}
+      <div className={styles.fieldGroup}>
+        <label htmlFor="input-durata">
+          <span>Durată Estimată</span>
+          <span className={styles.optional}>(opțional)</span>
+        </label>
+        <div className={styles.inputWithIcon}>
+          <svg
+            className={styles.inputIcon}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <input
+            id="input-durata"
+            type="text"
+            value={durata}
+            onChange={(e) => setDurata(e.target.value)}
+            placeholder="Ex: 5 — 7 ore"
+            maxLength={40}
+          />
+        </div>
+      </div>
+
+      {/* Câmp Echipament Recomandat */}
+      <div className={styles.fieldGroup}>
+        <label htmlFor="input-echipament">
+          <span>Echipament Necesar</span>
+          <span className={styles.optional}>(opțional)</span>
+        </label>
+        <div className={styles.inputWithIcon}>
+          <svg
+            className={styles.inputIcon}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <input
+            id="input-echipament"
+            type="text"
+            value={echipament}
+            onChange={(e) => setEchipament(e.target.value)}
+            placeholder="Ex: Bocanci, trusă prim-ajutor, frontală"
+            maxLength={120}
+          />
+        </div>
+      </div>
+
       {/* Mesaj de eroare */}
       {eroare && (
-        <div className="error-banner" role="alert">
+        <div className={styles.errorBanner} role="alert">
           <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true">
             <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
           </svg>
@@ -168,7 +227,7 @@ export default function TraseuForm({ onAdd }) {
         </div>
       )}
 
-      {/* Buton Salvare - Rescue Orange CTA cu iconiță */}
+      {/* Buton Salvare */}
       <button
         type="submit"
         className="btn-rescue-orange"
@@ -183,7 +242,6 @@ export default function TraseuForm({ onAdd }) {
         ) : (
           <>
             <svg
-              className="btn-icon"
               viewBox="0 0 24 24"
               width="16"
               height="16"

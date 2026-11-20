@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Stiluri Modul: Layout Component
+   ========================================================================== */
+
+.header {
+    position: relative;
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(249, 115, 22, 0.16), transparent 60%),
+        linear-gradient(180deg, rgba(11, 17, 20, 1) 0%, rgba(11, 17, 20, 0.94) 55%, rgba(11, 17, 20, 0.5) 80%, rgba(11, 17, 20, 0) 100%);
+    color: #F1F5F9;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 1.25rem;
+    transition: background 0.3s ease;
+}
+
+:root[data-theme="light"] .header {
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(249, 115, 22, 0.10), transparent 60%),
+        linear-gradient(180deg, #1E293B 0%, rgba(30, 41, 59, 0.90) 55%, rgba(30, 41, 59, 0.45) 80%, rgba(244, 241, 234, 0) 100%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 1.5rem 20px 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.brandGroup {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.brandLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+}
+
+.logoIcon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: #F1F5F9;
+}
+
+.logoText {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    background: linear-gradient(180deg, #FFFFFF 30%, #CBD5E1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Navigație conform Etapa 8 */
+.nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+}
+
+:root[data-theme="light"] .nav {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(30, 41, 59, 0.15);
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #94A3B8;
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme="light"] .link {
+    color: #475569;
+}
+
+.link:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="light"] .link:hover {
+    color: #1A252C;
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.active {
+    color: #FFFFFF !important;
+    background: linear-gradient(135deg, var(--accent-orange) 0%, #EA580C 100%) !important;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+}
+
+/* Buton temă */
+.themeToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(15, 23, 42, 0.55);
+    color: #F1F5F9;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme="light"] .themeToggle {
+    background: rgba(255, 255, 255, 0.75);
+    color: #1A252C;
+    border-color: rgba(30, 41, 59, 0.15);
+}
+
+.themeToggle:hover {
+    background: rgba(249, 115, 22, 0.2);
+    border-color: var(--accent-orange);
+    transform: translateY(-1px);
+}
+
+.themeToggleIcon {
+    font-size: 0.9rem;
+}
+
+/* Zona principală unde randează <Outlet /> */
+.main {
+    min-height: calc(100vh - 200px);
+    padding-bottom: 40px;
+}
+
+/* Subsol comun */
+.footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    padding: 28px 16px;
+    border-top: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.footer strong {
+    color: var(--text-color);
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+    .inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding-top: 1.2rem;
+    }
+
+    .brandGroup {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .controls {
+        justify-content: space-between;
+        width: 100%;
+    }
+}
+
+@media (max-width: 440px) {
+    .themeToggle span:not(.themeToggleIcon) {
+        display: none;
+    }
+
+    .themeToggle {
+        padding: 0.4rem 0.65rem;
+    }
+
+    .logoText {
+        font-size: 1.4rem;
+    }
+}

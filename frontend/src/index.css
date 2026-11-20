@@ -1,0 +1,370 @@
+/* ==========================================================================
+   Stiluri Globale — PeakPath
+   Variabile de design, reset, fonturi și clase comune.
+   Stilurile pe componente sunt organizate în fișiere *.module.css.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Tipografie */
+    --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Mod Luminos (Warm Paper Alpin) */
+    --bg-color: #F4F1EA;
+    --text-color: #1A252C;
+    --text-muted: #64748B;
+    --card-bg: #FFFFFF;
+    --panel-bg: rgba(255, 255, 255, 0.94);
+    --border-color: rgba(30, 41, 59, 0.12);
+    --border-focus: #F97316;
+
+    /* Accente Alpine */
+    --accent-orange: #F97316;
+    --accent-orange-hover: #EA580C;
+    --pine-emerald: #10B981;
+    --pine-emerald-hover: #059669;
+
+    /* Badge-uri Dificultate */
+    --badge-usor: #0284C7;
+    --badge-mediu: #D97706;
+    --badge-dificil: #DC2626;
+
+    /* Stări de sistem */
+    --error-color: #DC2626;
+    --error-bg: #FEF2F2;
+    --error-border: #FECACA;
+    --info-color: #0284C7;
+
+    /* Umbre & Raze */
+    --card-shadow: 0 4px 20px -2px rgba(26, 37, 44, 0.06), 0 2px 6px -1px rgba(26, 37, 44, 0.04);
+    --card-hover-shadow: 0 14px 30px -4px rgba(249, 115, 22, 0.12), 0 4px 10px -2px rgba(26, 37, 44, 0.06);
+    --radius-panel: 18px;
+    --radius-card: 10px;
+
+    /* Paletă Card Polaroid */
+    --polaroid-bg: #EAE7E0;
+    --polaroid-border: #D6D2C7;
+    --polaroid-photo-bg: #D4D0C5;
+    --polaroid-shadow: 0 6px 18px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+    --polaroid-hover-shadow: 0 14px 28px rgba(0, 0, 0, 0.14), 0 3px 8px rgba(0, 0, 0, 0.08);
+
+    /* Textură topografică continuă */
+    --topo-pattern-opacity: 0.045;
+    --topo-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Cg fill='none' stroke='%231e293b' stroke-width='1.2' opacity='0.7'%3E%3Cpath d='M0,45 C200,15 200,75 400,45 C600,15 600,75 800,45' /%3E%3Cpath d='M0,110 C200,80 200,140 400,110 C600,80 600,140 800,110' /%3E%3Cpath d='M0,175 C200,145 200,205 400,175 C600,145 600,205 800,175' /%3E%3Cpath d='M0,240 C200,210 200,270 400,240 C600,210 600,270 800,240' /%3E%3Cpath d='M0,305 C200,275 200,335 400,305 C600,275 600,335 800,305' /%3E%3Cpath d='M0,370 C200,340 200,400 400,370 C600,340 600,400 800,370' /%3E%3C/g%3E%3Cg fill='none' stroke='%231e293b' stroke-width='0.7' stroke-dasharray='5 5' opacity='0.35'%3E%3Cpath d='M0,77 C200,47 200,107 400,77 C600,47 600,107 800,77' /%3E%3Cpath d='M0,142 C200,112 200,172 400,142 C600,112 600,172 800,142' /%3E%3Cpath d='M0,207 C200,177 200,237 400,207 C600,177 600,237 800,207' /%3E%3Cpath d='M0,272 C200,242 200,302 400,272 C600,242 600,302 800,272' /%3E%3Cpath d='M0,337 C200,307 200,367 400,337 C600,307 600,367 800,337' /%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Mod Întunecat (Deep Alpine Slate) */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg-color: #0B1114;
+        --text-color: #F1F5F9;
+        --text-muted: #94A3B8;
+        --card-bg: #121C21;
+        --panel-bg: rgba(18, 28, 33, 0.90);
+        --border-color: rgba(255, 255, 255, 0.08);
+
+        --accent-orange: #F97316;
+        --accent-orange-hover: #FB923C;
+        --pine-emerald: #10B981;
+        --pine-emerald-hover: #34D399;
+
+        --badge-usor: #0284C7;
+        --badge-mediu: #D97706;
+        --badge-dificil: #DC2626;
+
+        --error-color: #F87171;
+        --error-bg: rgba(220, 38, 38, 0.12);
+        --error-border: rgba(248, 113, 113, 0.25);
+        --info-color: #38BDF8;
+
+        --card-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.55), 0 2px 8px -1px rgba(0, 0, 0, 0.35);
+        --card-hover-shadow: 0 16px 36px -4px rgba(249, 115, 22, 0.15), 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+
+        --polaroid-bg: #1B242A;
+        --polaroid-border: #2B3842;
+        --polaroid-photo-bg: #10171B;
+        --polaroid-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+        --polaroid-hover-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 4px 10px rgba(0, 0, 0, 0.45);
+
+        --topo-pattern-opacity: 0.04;
+        --topo-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2' opacity='0.7'%3E%3Cpath d='M0,45 C200,15 200,75 400,45 C600,15 600,75 800,45' /%3E%3Cpath d='M0,110 C200,80 200,140 400,110 C600,80 600,140 800,110' /%3E%3Cpath d='M0,175 C200,145 200,205 400,175 C600,145 600,205 800,175' /%3E%3Cpath d='M0,240 C200,210 200,270 400,240 C600,210 600,270 800,240' /%3E%3Cpath d='M0,305 C200,275 200,335 400,305 C600,275 600,335 800,305' /%3E%3Cpath d='M0,370 C200,340 200,400 400,370 C600,340 600,400 800,370' /%3E%3C/g%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.7' stroke-dasharray='5 5' opacity='0.35'%3E%3Cpath d='M0,77 C200,47 200,107 400,77 C600,47 600,107 800,77' /%3E%3Cpath d='M0,142 C200,112 200,172 400,142 C600,112 600,172 800,142' /%3E%3Cpath d='M0,207 C200,177 200,237 400,207 C600,177 600,237 800,207' /%3E%3Cpath d='M0,272 C200,242 200,302 400,272 C600,242 600,302 800,272' /%3E%3Cpath d='M0,337 C200,307 200,367 400,337 C600,307 600,367 800,337' /%3E%3C/g%3E%3C/svg%3E");
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg-color: #0B1114;
+    --text-color: #F1F5F9;
+    --text-muted: #94A3B8;
+    --card-bg: #121C21;
+    --panel-bg: rgba(18, 28, 33, 0.90);
+    --border-color: rgba(255, 255, 255, 0.08);
+
+    --accent-orange: #F97316;
+    --accent-orange-hover: #FB923C;
+    --pine-emerald: #10B981;
+    --pine-emerald-hover: #34D399;
+
+    --badge-usor: #0284C7;
+    --badge-mediu: #D97706;
+    --badge-dificil: #DC2626;
+
+    --error-color: #F87171;
+    --error-bg: rgba(220, 38, 38, 0.12);
+    --error-border: rgba(248, 113, 113, 0.25);
+    --info-color: #38BDF8;
+
+    --card-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.55), 0 2px 8px -1px rgba(0, 0, 0, 0.35);
+    --card-hover-shadow: 0 16px 36px -4px rgba(249, 115, 22, 0.15), 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+
+    --polaroid-bg: #1B242A;
+    --polaroid-border: #2B3842;
+    --polaroid-photo-bg: #10171B;
+    --polaroid-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+    --polaroid-hover-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 4px 10px rgba(0, 0, 0, 0.45);
+
+    --topo-pattern-opacity: 0.04;
+    --topo-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2' opacity='0.7'%3E%3Cpath d='M0,45 C200,15 200,75 400,45 C600,15 600,75 800,45' /%3E%3Cpath d='M0,110 C200,80 200,140 400,110 C600,80 600,140 800,110' /%3E%3Cpath d='M0,175 C200,145 200,205 400,175 C600,145 600,205 800,175' /%3E%3Cpath d='M0,240 C200,210 200,270 400,240 C600,210 600,270 800,240' /%3E%3Cpath d='M0,305 C200,275 200,335 400,305 C600,275 600,335 800,305' /%3E%3Cpath d='M0,370 C200,340 200,400 400,370 C600,340 600,400 800,370' /%3E%3C/g%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.7' stroke-dasharray='5 5' opacity='0.35'%3E%3Cpath d='M0,77 C200,47 200,107 400,77 C600,47 600,107 800,77' /%3E%3Cpath d='M0,142 C200,112 200,172 400,142 C600,112 600,172 800,142' /%3E%3Cpath d='M0,207 C200,177 200,237 400,207 C600,177 600,237 800,207' /%3E%3Cpath d='M0,272 C200,242 200,302 400,272 C600,242 600,302 800,272' /%3E%3Cpath d='M0,337 C200,307 200,367 400,337 C600,307 600,367 800,337' /%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Reset & Corp de Pagină
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    background-image: var(--topo-pattern);
+    background-repeat: repeat;
+    color: var(--text-color);
+    line-height: 1.55;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.mono {
+    font-family: var(--font-mono);
+}
+
+a {
+    color: var(--accent-orange);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent-orange-hover);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-orange);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Clase Globale Comune (folosite în pagini și componente)
+   ========================================================================== */
+.panel {
+    background-color: var(--panel-bg);
+    padding: 1.85rem;
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(12px);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.panel h2 {
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+/* Butoane globale */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent-orange);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--accent-orange-hover);
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn-danger:hover {
+    color: var(--error-color);
+    background: rgba(220, 38, 38, 0.1);
+    border-color: rgba(220, 38, 38, 0.25);
+}
+
+.btn-rescue-orange {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.95rem 1.4rem;
+    background: linear-gradient(135deg, var(--accent-orange) 0%, #EA580C 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px -2px rgba(249, 115, 22, 0.4);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-rescue-orange:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px -2px rgba(249, 115, 22, 0.52);
+}
+
+.btn-rescue-orange:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* Badge-uri de dificultate */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    -webkit-text-stroke: 0.75px #000000;
+    paint-order: stroke fill;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.badge-usor { background-color: var(--badge-usor); }
+.badge-mediu { background-color: var(--badge-mediu); }
+.badge-dificil { background-color: var(--badge-dificil); }
+
+.trail-mark-symbol {
+    font-size: 0.75rem;
+    -webkit-text-stroke: 0px;
+}
+
+/* Mesaje de stare */
+.info {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--info-color);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 0;
+}
+
+.empty {
+    display: block;
+    text-align: center;
+    font-family: var(--font-body);
+    font-style: italic;
+    color: var(--text-muted);
+    padding: 3rem 1.5rem;
+    border: 2px dashed var(--border-color);
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.error {
+    color: var(--error-color);
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Spinner încărcare */
+.loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-color);
+    border-top-color: var(--accent-orange);
+    border-radius: 50%;
+    animation: slow-rotate 0.8s linear infinite;
+    display: inline-block;
+}
+
+.loading-spinner-btn {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #FFFFFF;
+    border-radius: 50%;
+    animation: slow-rotate 0.8s linear infinite;
+    display: inline-block;
+}
+
+@keyframes slow-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

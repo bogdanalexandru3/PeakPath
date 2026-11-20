@@ -1,4 +1,5 @@
 import TraseuCard from "./TraseuCard.jsx";
+import styles from "./TraseeList.module.css";
 
 export default function TraseeList({ trasee, taskuri, onToggle, onDelete }) {
   const lista = trasee || taskuri || [];
@@ -15,23 +16,23 @@ export default function TraseeList({ trasee, taskuri, onToggle, onDelete }) {
   const parcurse = lista.filter((t) => t.parcurs || t.gata);
 
   return (
-    <div className="polaroid-sections">
+    <div className={styles.sections}>
       {/* Secțiunea Trasee Planificate */}
-      <div className="polaroid-section polaroid-section-planificate">
-        <div className="section-title-bar">
-          <span className="section-bullet orange-bullet" aria-hidden="true"></span>
+      <div className={`${styles.section} ${styles.sectionPlanificate}`}>
+        <div className={styles.titleBar}>
+          <span className={`${styles.bullet} ${styles.orangeBullet}`} aria-hidden="true"></span>
           <h3>Trasee Planificate</h3>
-          <span className="section-count mono">({planificate.length})</span>
+          <span className={`${styles.count} mono`}>({planificate.length})</span>
         </div>
 
-        <div className="polaroid-scroll-track" tabIndex={0} aria-label="Listă orizontală trasee planificate">
-          <ul className="cards-container polaroid-row">
+        <div className={styles.scrollTrack} tabIndex={0} aria-label="Listă orizontală trasee planificate">
+          <ul className={`${styles.row} cards-container`}>
             {planificate.length === 0 ? (
-              <li className="polaroid-card polaroid-empty-card">
-                <div className="polaroid-empty-content">
-                  <span className="empty-icon">🏔️</span>
+              <li className={styles.emptyCard}>
+                <div className={styles.emptyContent}>
+                  <span className={styles.emptyIcon}>🏔️</span>
                   <p>Toate traseele sunt parcurse!</p>
-                  <span className="empty-sub">Planifică o drumeție nouă din formular.</span>
+                  <span className={styles.emptySub}>Planifică o drumeție nouă din formular.</span>
                 </div>
               </li>
             ) : (
@@ -49,21 +50,21 @@ export default function TraseeList({ trasee, taskuri, onToggle, onDelete }) {
       </div>
 
       {/* Secțiunea Trasee Parcurse */}
-      <div className="polaroid-section polaroid-section-parcurse">
-        <div className="section-title-bar">
-          <span className="section-bullet emerald-bullet" aria-hidden="true"></span>
+      <div className={`${styles.section} ${styles.sectionParcurse}`}>
+        <div className={styles.titleBar}>
+          <span className={`${styles.bullet} ${styles.emeraldBullet}`} aria-hidden="true"></span>
           <h3>Trasee Parcurse</h3>
-          <span className="section-count mono">({parcurse.length})</span>
+          <span className={`${styles.count} mono`}>({parcurse.length})</span>
         </div>
 
-        <div className="polaroid-scroll-track" tabIndex={0} aria-label="Listă orizontală trasee parcurse">
-          <ul className="cards-container polaroid-row">
+        <div className={styles.scrollTrack} tabIndex={0} aria-label="Listă orizontală trasee parcurse">
+          <ul className={`${styles.row} cards-container`}>
             {parcurse.length === 0 ? (
-              <li className="polaroid-card polaroid-empty-card">
-                <div className="polaroid-empty-content">
-                  <span className="empty-icon">🧭</span>
+              <li className={styles.emptyCard}>
+                <div className={styles.emptyContent}>
+                  <span className={styles.emptyIcon}>🧭</span>
                   <p>Niciun traseu parcurs încă.</p>
-                  <span className="empty-sub">Bifează butonul rotund când finalizezi o drumeție!</span>
+                  <span className={styles.emptySub}>Bifează butonul rotund când finalizezi o drumeție!</span>
                 </div>
               </li>
             ) : (

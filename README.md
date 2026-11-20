@@ -34,7 +34,8 @@ Deschideți adresa afișată în terminal, de obicei `http://localhost:5173`.
 - [x] Stage 5: Local state and events
 - [x] Stage 6: Loading data from a mock API
 - [x] Stage 7: form and validation
-- [ ] Stage 8: routing and detail page
+- [x] Stage 8: routing and detail page
+- [ ] Stage 9: own backend with Express
 
 ## Tabel de verificare - Etapa 1
 
@@ -175,11 +176,6 @@ Tasks can be added from the page. The form is controlled and validated,
 and every change (add, toggle, delete) goes to the API before it shows up
 in the list.
 
-## Status
-- [x] Stage 6: data from a mock API
-- [x] Stage 7: form and validation
-- [ ] Stage 8: routing and detail page
-
 Jurnalul AI pentru Etapa 7 este în `ai-log/etapa-07.md`.
 
 ## Tabel de verificare - Etapa 7
@@ -193,7 +189,7 @@ Jurnalul AI pentru Etapa 7 este în `ai-log/etapa-07.md`.
 | S7-R5 | button disabled while sending, form cleared only on success | [TraseuForm.jsx](frontend/src/components/TraseuForm.jsx#L26-L52) | –delay 3000; stop API and submit |
 | S7-R6 | tw.json and the data-testid attributes from table 7.3 | [tw.json](tw.json), [TraseuCard.jsx](frontend/src/components/TraseuCard.jsx) | querySelectorAll in the console |
 | S7-R7 | README Stage 7 section + AI log | [README.md](README.md#stage-7-form-and-validation), [ai-log/etapa-07.md](ai-log/etapa-07.md) | read |
-| S7-R8 | commit “Stage 7” pushed | link to the commit | commit history |
+| S7-R8 | commit “Stage 7” pushed | [Commit Stage 7](https://github.com/bogdanalexandru3/PeakPath/commit/55537052699a5979392ecce175303511af9f3c89) | commit history |
 
 ## Lista de verificare - Etapa 7
 - [x] S7-R1 Formularul este controlat: fiecare câmp are value și onChange.
@@ -204,3 +200,37 @@ Jurnalul AI pentru Etapa 7 este în `ai-log/etapa-07.md`.
 - [x] S7-R6 Fișierul tw.json există în rădăcina repository-ului, iar elementele din tabelul 7.3 au atributele data-testid.
 - [x] S7-R7 README-ul conține secțiunea etapei, iar ai-log/etapa-07.md este completat.
 - [x] S7-R8 Commit-ul Stage 7 este publicat pe GitHub.
+
+## Stage 8: routing and detail page
+Three pages behind React Router: the list, a detail page at `/trasee/:id`,
+and an about page, plus a 404 page. Component styles moved to CSS Modules.
+
+## Status
+- [x] Stage 7: form and validation
+- [x] Stage 8: routing and detail page
+- [ ] Stage 9: own backend with Express
+
+Jurnalul AI pentru Etapa 8 este în `ai-log/etapa-08.md`.
+
+## Tabel de verificare - Etapa 8
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S8-R1 | header navigation changes page without reload | [App.jsx](frontend/src/App.jsx), [Layout.jsx](frontend/src/components/Layout.jsx) | click links, watch Network |
+| S8-R2 | click on an item opens its detail page | [TraseuCard.jsx](frontend/src/components/TraseuCard.jsx), [TraseuDetaliuPage.jsx](frontend/src/pages/TraseuDetaliuPage.jsx) | click a title |
+| S8-R3 | refresh on the detail URL works; missing id shows an error | [TraseuDetaliuPage.jsx](frontend/src/pages/TraseuDetaliuPage.jsx) | refresh /trasee/1, open /trasee/999 |
+| S8-R4 | unknown URL shows the app 404 page | [App.jsx](frontend/src/App.jsx), [NotFoundPage.jsx](frontend/src/pages/NotFoundPage.jsx) | open /ceva |
+| S8-R5 | each component has its .module.css; index.css only shared styles | `src/components`, `src/pages`, [index.css](frontend/src/index.css) | read |
+| S8-R6 | data-testid attributes from tables 7.3 and 8.2; detail route /<resource>/:id | [Layout.jsx](frontend/src/components/Layout.jsx), [TraseuCard.jsx](frontend/src/components/TraseuCard.jsx), [TraseuDetaliuPage.jsx](frontend/src/pages/TraseuDetaliuPage.jsx), [NotFoundPage.jsx](frontend/src/pages/NotFoundPage.jsx) | querySelector in the console |
+| S8-R7 | README Stage 8 section + AI log | [README.md](#stage-8-routing-and-detail-page), [ai-log/etapa-08.md](ai-log/etapa-08.md) | read |
+| S8-R8 | commit “Stage 8” pushed | link to the commit | commit history |
+
+## Lista de verificare - Etapa 8
+- [x] S8-R1 Navigarea din antet schimbă pagina fără reîncărcare.
+- [x] S8-R2 Un click pe un element deschide pagina lui de detaliu, cu datele corecte.
+- [x] S8-R3 Reîncărcarea pe adresa de detaliu funcționează, iar un id inexistent produce un mesaj de eroare.
+- [x] S8-R4 O adresă inexistentă duce la pagina 404 a aplicației.
+- [x] S8-R5 Fiecare componentă are propriul fișier .module.css, iar index.css conține doar stiluri comune.
+- [x] S8-R6 Atributele data-testid din tabelele 7.3 și 8.2 sunt prezente, iar ruta de detaliu este /trasee/:id.
+- [x] S8-R7 README-ul conține secțiunea etapei, iar ai-log/etapa-08.md este completat.
+- [x] S8-R8 Commit-ul Stage 8 este publicat pe GitHub.
