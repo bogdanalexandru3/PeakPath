@@ -1,4 +1,4 @@
-// Valorile fixe și etichetele lor, centralizate pentru componente și pagini
+
 
 export const DIFICULTATI = [
   { value: "ușor", label: "Ușor", symbol: "●", hint: "Traseu accesibil", className: "usor", markText: "Punct Albastru" },
@@ -12,7 +12,7 @@ export const ETICHETE_DIFICULTATE = Object.fromEntries(
 
 export const TITLU_MAX = 100;
 
-// Aliasuri compatibile cu șablonul general din barem (TaskFlow)
+
 export const PRIORITATI = DIFICULTATI.map((d) => ({
   value: d.value,
   label: d.label,

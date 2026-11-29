@@ -19,34 +19,30 @@ export default function TraseuCard({ traseu, task, onToggle, onDelete }) {
       data-testid="item"
       data-id={item.id}
     >
-      {/* Zona foto a polaroidului cu ilustrație alpină */}
-      <div className={styles.photo}>
-        <div className={styles.photoArt} aria-hidden="true">
-          <svg className={styles.mountainSvg} viewBox="0 0 220 145" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id={`skyGrad-${item.id}`} x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor={isDone ? "#0d2b22" : "#261911"} />
-                <stop offset="100%" stopColor={isDone ? "#111c1e" : "#141a1f"} />
-              </linearGradient>
-              <linearGradient id={`ridgeGrad1-${item.id}`} x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor={isDone ? "#10B981" : "#F97316"} stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#0B1114" stopOpacity="0.85" />
-              </linearGradient>
-              <linearGradient id={`ridgeGrad2-${item.id}`} x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor={isDone ? "#059669" : "#C2410C"} stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#06090B" stopOpacity="0.95" />
-              </linearGradient>
-            </defs>
-            <rect width="220" height="145" fill={`url(#skyGrad-${item.id})`} />
-            <path d="M0,35 Q55,20 110,35 T220,35" fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="0.8" />
-            <path d="M0,60 Q55,45 110,60 T220,60" fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="0.8" />
-            <polygon points="0,145 35,70 80,105 135,40 180,90 220,60 220,145" fill={`url(#ridgeGrad1-${item.id})`} />
-            <polygon points="0,145 20,110 65,80 105,115 155,55 195,100 220,85 220,145" fill={`url(#ridgeGrad2-${item.id})`} />
-          </svg>
-        </div>
+      {/* Antet ilustrat cu dealuri domoale, soare și siluetă organică */}
+      <div className={styles.cardHeader}>
+        <svg className={styles.mountainSvg} viewBox="0 0 280 96" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="232" cy="28" r="13" fill="currentColor" opacity="0.16" />
+          <path
+            d="M0,74 C55,46 115,82 175,54 C215,36 250,55 280,48 L280,96 L0,96 Z"
+            fill="currentColor"
+            opacity="0.11"
+          />
+          <path
+            d="M0,84 C70,62 125,88 195,60 C235,44 260,64 280,58 L280,96 L0,96 Z"
+            fill="currentColor"
+            opacity="0.16"
+          />
+          <path
+            d="M0,74 C55,46 115,82 175,54 C215,36 250,55 280,48"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            opacity="0.32"
+          />
+        </svg>
 
-        {/* Etichete suprapuse pe marginea fotografiei */}
-        <div className={styles.photoOverlay}>
+        <div className={styles.badgesRow}>
           <span
             className={`badge badge-${dificultate.className}`}
             title={`Dificultate: ${dificultate.label || dificultate.text} (${dificultate.markText})`}
@@ -58,41 +54,53 @@ export default function TraseuCard({ traseu, task, onToggle, onDelete }) {
           {isDone ? (
             <span className={styles.stampParcurs} aria-label="Status: Parcurs">
               <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true">
-                <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
               </svg>
-              PARCURS
+              <span>Parcurs</span>
             </span>
           ) : (
-            <span className={styles.tagPlanificat} aria-label="Status: În plan">
-              PLANIFICAT
+            <span className={styles.tagPlanificat} aria-label="Status: Planificat">
+              <span className={styles.planDot} aria-hidden="true"></span>
+              <span>Planificat</span>
             </span>
           )}
         </div>
       </div>
 
-      {/* Zona inferioară ("Chin") */}
-      <div className={styles.chin}>
+      {/* Corpul cardului */}
+      <div className={styles.cardBody}>
         <div className={styles.info}>
-          {/* Titlul a devenit Link în Etapa 8, păstrând verificarea automată pe ambele etape */}
           <Link
             to={`/trasee/${item.id}`}
             className={styles.title}
             data-testid="item-link"
-            title={`Deschide detaliile pentru ${item.titlu}`}
+            title={`Deschide notițele pentru ${item.titlu}`}
           >
             <span data-testid="item-title">{item.titlu}</span>
           </Link>
 
-          <p className={styles.masiv}>
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>{item.masiv || "Munții Carpați"}</span>
-          </p>
+          <div className={styles.metaList}>
+            <span className={styles.metaChip}>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>{item.masiv || "Munții Carpați"}</span>
+            </span>
+
+            {item.durata && (
+              <span className={styles.metaChip}>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15.5 14" />
+                </svg>
+                <span>{item.durata}</span>
+              </span>
+            )}
+          </div>
         </div>
 
-        {/* Zona de acțiuni inferioară */}
+        {/* Bara de acțiuni inferioară */}
         <div className={styles.actionsRow}>
           <label className={styles.toggleLabel} title={isDone ? "Marchează ca neparcurs" : "Marchează ca parcurs"}>
             <input
@@ -105,29 +113,39 @@ export default function TraseuCard({ traseu, task, onToggle, onDelete }) {
             <span className={styles.statusText}>{isDone ? "Parcurs" : "Planificat"}</span>
           </label>
 
-          <button
-            className={`btn-danger ${styles.deleteBtn}`}
-            onClick={() => onDelete(item.id)}
-            aria-label={`Șterge traseul ${item.titlu}`}
-            data-testid="item-delete"
-            title="Șterge din jurnal"
-            type="button"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="14"
-              height="14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+          <div className={styles.rightActions}>
+            <Link
+              to={`/trasee/${item.id}`}
+              className={styles.detailsChip}
+              title={`Vezi detaliile pentru ${item.titlu}`}
             >
-              <polyline points="3 6 5 6 21 6" />
-              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-            </svg>
-          </button>
+              Detalii
+            </Link>
+
+            <button
+              className={`btn-danger ${styles.deleteBtn}`}
+              onClick={() => onDelete(item.id)}
+              aria-label={`Șterge traseul ${item.titlu}`}
+              data-testid="item-delete"
+              title="Șterge din jurnal"
+              type="button"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </li>

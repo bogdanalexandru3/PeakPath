@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Stiluri Modul: TraseuDetaliuPage (Fișă Alpină Detaliată de Expediție)
+   Stiluri Modul: TraseuDetaliuPage (Fișă de Jurnal Montan Organic)
    ========================================================================== */
 
 .pageWrapper {
-    max-width: 900px;
-    margin: 24px auto 60px;
-    padding: 0 20px;
+    max-width: 920px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
 }
 
 .topBar {
@@ -22,51 +22,43 @@
     align-items: center;
     gap: 0.5rem;
     font-family: var(--font-body);
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: var(--text-muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-color);
     text-decoration: none;
-    padding: 0.45rem 0.9rem;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.04);
+    padding: 0.52rem 1.05rem;
+    border-radius: 999px;
+    background: var(--card-bg);
     border: 1px solid var(--border-color);
-    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-:root[data-theme="dark"] .back {
-    background: rgba(255, 255, 255, 0.04);
+    transition: all 0.18s ease;
 }
 
 .back:hover {
-    color: var(--accent-orange);
-    border-color: var(--accent-orange);
-    transform: translateX(-3px);
+    color: var(--pine-emerald);
+    border-color: var(--pine-emerald);
+    transform: translateX(-2px);
 }
 
 .editToggleBtn {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.48rem;
     font-family: var(--font-body);
-    font-size: 0.84rem;
-    font-weight: 700;
+    font-size: 0.85rem;
+    font-weight: 600;
     color: var(--text-color);
-    padding: 0.45rem 0.95rem;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.04);
+    padding: 0.52rem 1.1rem;
+    border-radius: 999px;
+    background: var(--card-bg);
     border: 1px solid var(--border-color);
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-:root[data-theme="dark"] .editToggleBtn {
-    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.18s ease;
 }
 
 .editToggleBtn:hover {
-    color: var(--accent-orange);
-    border-color: var(--accent-orange);
-    transform: translateY(-1px);
+    color: var(--pine-emerald);
+    border-color: var(--pine-emerald);
+    background: var(--pine-emerald-soft);
 }
 
 .detail {
@@ -74,23 +66,29 @@
     padding: 0;
     border-radius: 20px;
     box-shadow: var(--card-shadow);
+    background: var(--card-bg);
 }
 
-/* Hero Alpin */
+/* Antet Hero Cald */
 .hero {
     position: relative;
-    padding: 3rem 2.5rem 2.25rem;
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(249, 115, 22, 0.18), transparent 70%),
-        linear-gradient(180deg, #162026 0%, #0F171B 100%);
-    color: #F1F5F9;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2.5rem 2.5rem 2rem;
+    background: linear-gradient(180deg, rgba(198, 99, 69, 0.08) 0%, rgba(236, 231, 220, 0.55) 100%);
+    color: var(--text-color);
+    border-bottom: 1px dashed var(--border-color);
+    overflow: hidden;
 }
 
 .heroParcurs {
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.2), transparent 70%),
-        linear-gradient(180deg, #11231E 0%, #0C1714 100%);
+    background: linear-gradient(180deg, rgba(59, 110, 92, 0.1) 0%, rgba(230, 240, 236, 0.55) 100%);
+}
+
+:root[data-theme="dark"] .hero {
+    background: linear-gradient(180deg, rgba(217, 126, 97, 0.14) 0%, rgba(30, 34, 29, 0.85) 100%);
+}
+
+:root[data-theme="dark"] .heroParcurs {
+    background: linear-gradient(180deg, rgba(111, 161, 142, 0.16) 0%, rgba(30, 34, 29, 0.85) 100%);
 }
 
 .heroMountainSvg {
@@ -99,8 +97,9 @@
     left: 0;
     right: 0;
     width: 100%;
-    height: 120px;
-    opacity: 0.35;
+    height: 110px;
+    color: var(--pine-emerald);
+    opacity: 0.08;
     pointer-events: none;
 }
 
@@ -112,8 +111,8 @@
 .metaTags {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
+    gap: 0.65rem;
+    margin-bottom: 0.9rem;
     flex-wrap: wrap;
 }
 
@@ -121,94 +120,84 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.28rem 0.65rem;
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    background: rgba(16, 185, 129, 0.92);
-    color: #FFFFFF;
-    border: 1px solid rgba(16, 185, 129, 1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: var(--pine-emerald);
+    color: #FCFBF8;
 }
 
 .statusWaypoint {
     display: inline-flex;
     align-items: center;
-    padding: 0.28rem 0.65rem;
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    background: rgba(249, 115, 22, 0.92);
-    color: #FFFFFF;
-    border: 1px solid rgba(249, 115, 22, 1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: var(--accent-orange);
+    color: #FCFBF8;
 }
 
 .idBadge {
     display: inline-flex;
     align-items: center;
-    padding: 0.26rem 0.6rem;
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    background: rgba(255, 255, 255, 0.08);
-    color: #CBD5E1;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 0.24rem 0.7rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: var(--card-bg);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
 }
 
 /* Titlu Traseu (detail-title) */
 .title {
     font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4.5vw, 2.5rem);
-    font-weight: 900;
-    color: #FFFFFF;
+    font-size: clamp(1.75rem, 3.8vw, 2.4rem);
+    font-weight: 600;
+    color: var(--text-color);
     line-height: 1.2;
-    margin-bottom: 0.6rem;
-    letter-spacing: -0.01em;
+    margin-bottom: 0.55rem;
+    letter-spacing: -0.02em;
 }
 
 .done {
-    color: #A7F3D0;
+    color: var(--text-color);
 }
 
 .masivSub {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #94A3B8;
+    gap: 0.45rem;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--text-muted);
 }
 
 .masivSub strong {
-    color: #F1F5F9;
+    color: var(--text-color);
 }
 
 /* Corpul Fișei de Detaliu */
 .body {
     padding: 2.25rem 2.5rem;
-    background-color: var(--panel-bg);
+    background-color: var(--card-bg);
 }
 
 /* Descriere Traseu */
 .descCard {
     padding: 1.35rem 1.5rem;
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.025);
+    border-radius: 14px;
+    background: var(--bg-color);
     border: 1px solid var(--border-color);
-    margin-bottom: 1.85rem;
-    line-height: 1.65;
-    font-size: 0.94rem;
+    margin-bottom: 1.75rem;
+    line-height: 1.7;
+    font-size: 0.96rem;
     color: var(--text-color);
-}
-
-:root[data-theme="dark"] .descCard {
-    background: rgba(255, 255, 255, 0.025);
 }
 
 .descCard p {
@@ -219,37 +208,32 @@
 .fields {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 16px;
+    gap: 14px;
     margin: 0 0 2rem 0;
 }
 
 .fieldCard {
-    padding: 1.15rem 1.25rem;
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.03);
+    padding: 1.05rem 1.2rem;
+    border-radius: 14px;
+    background: var(--bg-color);
     border: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
 }
 
-:root[data-theme="dark"] .fieldCard {
-    background: rgba(255, 255, 255, 0.03);
-}
-
 .fields dt {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 600;
     color: var(--text-muted);
 }
 
 .fields dd {
     margin: 0;
+    font-family: var(--font-display);
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-color);
 }
 
@@ -257,20 +241,20 @@
 .specsSection {
     margin-top: 1.5rem;
     padding-top: 1.75rem;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px dashed var(--border-color);
 }
 
 .specsSection h3 {
     font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
     color: var(--text-color);
 }
 
 .specsGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
     gap: 14px;
     margin-bottom: 1.5rem;
 }
@@ -278,19 +262,22 @@
 .specItem {
     display: flex;
     align-items: flex-start;
-    gap: 0.75rem;
-    padding: 0.95rem 1rem;
-    border-radius: 10px;
-    background: rgba(0, 0, 0, 0.02);
+    gap: 0.8rem;
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    background: var(--bg-color);
     border: 1px solid var(--border-color);
 }
 
-:root[data-theme="dark"] .specItem {
-    background: rgba(255, 255, 255, 0.02);
-}
-
-.specIcon {
-    font-size: 1.35rem;
+.specIconBox {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-content: center;
+    background: var(--pine-emerald-soft);
+    color: var(--pine-emerald);
+    border: 1px solid rgba(59, 110, 92, 0.2);
     flex-shrink: 0;
 }
 
@@ -301,50 +288,49 @@
 }
 
 .specLabel {
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-size: 0.76rem;
+    font-weight: 500;
     color: var(--text-muted);
 }
 
 .specValue {
     font-size: 0.92rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-color);
 }
 
 /* Cutie Echipament Recomandat */
 .equipmentBox {
     margin-top: 1.25rem;
-    padding: 1.25rem 1.4rem;
-    border-radius: 12px;
-    background: rgba(249, 115, 22, 0.05);
-    border: 1px solid rgba(249, 115, 22, 0.2);
+    padding: 1.25rem 1.45rem;
+    border-radius: 14px;
+    background: var(--accent-orange-soft);
+    border: 1px solid rgba(198, 99, 69, 0.22);
 }
 
 .equipmentTitle {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.85rem;
-    font-weight: 800;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
     color: var(--accent-orange);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
 }
 
 .equipmentText {
-    font-size: 0.88rem;
+    font-size: 0.91rem;
     color: var(--text-color);
-    line-height: 1.55;
+    line-height: 1.65;
     margin: 0;
 }
 
 /* Acțiuni rapide pe pagină de detaliu */
 .actionsBar {
-    margin-top: 2.25rem;
+    margin-top: 2rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px dashed var(--border-color);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -356,35 +342,33 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.8rem 1.4rem;
-    border-radius: 10px;
+    padding: 0.8rem 1.45rem;
+    border-radius: 999px;
     border: 1px solid var(--pine-emerald);
-    background: rgba(16, 185, 129, 0.12);
+    background: var(--pine-emerald-soft);
     color: var(--pine-emerald);
     font-family: var(--font-body);
     font-size: 0.88rem;
-    font-weight: 800;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: all 0.18s ease;
 }
 
 .toggleActionBtn:hover {
     background: var(--pine-emerald);
-    color: #FFFFFF;
+    color: #FCFBF8;
     transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
 }
 
 .planificatBtn {
     border-color: var(--accent-orange);
-    background: rgba(249, 115, 22, 0.12);
+    background: var(--accent-orange-soft);
     color: var(--accent-orange);
 }
 
 .planificatBtn:hover {
     background: var(--accent-orange);
-    color: #FFFFFF;
-    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    color: #FCFBF8;
 }
 
 /* ==========================================================================
@@ -392,7 +376,7 @@
    ========================================================================== */
 .editSection {
     padding: 2.25rem 2.5rem;
-    background-color: var(--panel-bg);
+    background-color: var(--card-bg);
 }
 
 .editHeader {
@@ -400,15 +384,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
     padding-bottom: 0.85rem;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px dashed var(--border-color);
 }
 
 .editHeader h3 {
     font-family: var(--font-display);
     font-size: 1.35rem;
-    font-weight: 800;
+    font-weight: 600;
     color: var(--text-color);
     margin: 0;
 }
@@ -416,7 +400,7 @@
 .editForm {
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
+    gap: 1.25rem;
 }
 
 .editGrid {
@@ -432,14 +416,12 @@
 .fieldGroup {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.4rem;
 }
 
 .fieldGroup label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+    font-size: 0.84rem;
+    font-weight: 600;
     color: var(--text-color);
 }
 
@@ -447,60 +429,60 @@
 .textarea,
 .select {
     width: 100%;
-    padding: 0.75rem 0.95rem;
+    padding: 0.72rem 0.95rem;
     border: 1px solid var(--border-color);
-    border-radius: 10px;
-    background-color: var(--card-bg);
+    border-radius: 12px;
+    background-color: var(--bg-color);
     color: var(--text-color);
     font-family: var(--font-body);
     font-size: 0.88rem;
     font-weight: 500;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .input:focus,
 .textarea:focus,
 .select:focus {
     outline: none;
-    border-color: var(--accent-orange);
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+    background-color: var(--card-bg);
+    border-color: var(--pine-emerald);
+    box-shadow: 0 0 0 3px var(--pine-emerald-soft);
 }
 
 .textarea {
     resize: vertical;
     min-height: 80px;
-    line-height: 1.5;
+    line-height: 1.55;
 }
 
 .editActions {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-top: 1rem;
+    gap: 0.85rem;
+    margin-top: 0.75rem;
     padding-top: 1.25rem;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px dashed var(--border-color);
 }
 
 .saveBtn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.85rem 1.6rem;
-    border-radius: 10px;
+    padding: 0.8rem 1.55rem;
+    border-radius: 999px;
     border: none;
-    background: linear-gradient(135deg, var(--accent-orange) 0%, #EA580C 100%);
-    color: #FFFFFF;
+    background: var(--pine-emerald);
+    color: #FCFBF8;
     font-family: var(--font-body);
-    font-size: 0.9rem;
-    font-weight: 800;
+    font-size: 0.88rem;
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
-    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: all 0.18s ease;
 }
 
 .saveBtn:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.55);
+    background: var(--pine-emerald-hover);
+    transform: translateY(-1px);
 }
 
 .saveBtn:disabled {
@@ -511,56 +493,53 @@
 .cancelBtn {
     display: inline-flex;
     align-items: center;
-    padding: 0.85rem 1.4rem;
-    border-radius: 10px;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
     border: 1px solid var(--border-color);
-    background: transparent;
-    color: var(--text-muted);
+    background: var(--bg-color);
+    color: var(--text-color);
     font-family: var(--font-body);
     font-size: 0.88rem;
-    font-weight: 700;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
 }
 
 .cancelBtn:hover {
-    color: var(--text-color);
-    border-color: var(--text-color);
+    border-color: var(--text-muted);
 }
 
 .successToast {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.75rem 1rem;
-    border-radius: 10px;
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 0.85rem 1.15rem;
+    border-radius: 12px;
+    background: var(--info-bg);
+    border: 1px solid var(--info-border);
     color: var(--pine-emerald);
-    font-weight: 700;
-    font-size: 0.86rem;
+    font-weight: 600;
+    font-size: 0.88rem;
     margin-bottom: 1rem;
 }
 
 /* Responsive */
 @media (max-width: 680px) {
+    .pageWrapper {
+        padding: 0 16px;
+    }
+
     .hero {
-        padding: 2rem 1.25rem 1.75rem;
+        padding: 1.75rem 1.35rem 1.5rem;
     }
 
     .body,
     .editSection {
-        padding: 1.5rem 1.25rem;
+        padding: 1.5rem 1.35rem;
     }
 
-    .editGrid {
-        grid-template-columns: 1fr;
-    }
-
-    .fields {
-        grid-template-columns: 1fr;
-    }
-
+    .editGrid,
+    .fields,
     .specsGrid {
         grid-template-columns: 1fr;
     }

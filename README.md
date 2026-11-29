@@ -5,8 +5,16 @@
 PeakPath este o aplicație web care funcționează ca un jurnal de drumeții, permițând utilizatorilor să își țină evidența traseelor montane.
 
 ## Modul de rulare
-Aplicația rulează cu Vite din folderul `frontend/`:
+Aplicația este împărțită în `backend/` (API Express pe portul `3001`) și `frontend/` (React cu Vite pe portul `5173`):
 
+Terminal 1 (Backend):
+```sh
+cd backend
+npm install
+npm run dev
+```
+
+Terminal 2 (Frontend):
 ```sh
 cd frontend
 npm install
@@ -35,7 +43,8 @@ Deschideți adresa afișată în terminal, de obicei `http://localhost:5173`.
 - [x] Stage 6: Loading data from a mock API
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
-- [ ] Stage 9: own backend with Express
+- [x] Stage 9: own backend with Express
+- [ ] Stage 10: MariaDB and full CRUD
 
 ## Tabel de verificare - Etapa 1
 
@@ -208,7 +217,8 @@ and an about page, plus a 404 page. Component styles moved to CSS Modules.
 ## Status
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
-- [ ] Stage 9: own backend with Express
+- [x] Stage 9: own backend with Express
+- [ ] Stage 10: MariaDB and full CRUD
 
 Jurnalul AI pentru Etapa 8 este în `ai-log/etapa-08.md`.
 
@@ -234,3 +244,56 @@ Jurnalul AI pentru Etapa 8 este în `ai-log/etapa-08.md`.
 - [x] S8-R6 Atributele data-testid din tabelele 7.3 și 8.2 sunt prezente, iar ruta de detaliu este /trasee/:id.
 - [x] S8-R7 README-ul conține secțiunea etapei, iar ai-log/etapa-08.md este completat.
 - [x] S8-R8 Commit-ul Stage 8 este publicat pe GitHub.
+
+## Stage 9: own backend with Express
+
+`json-server` a fost înlocuit de un API propriu scris în Node.js cu Express 5 în folderul `backend/`.
+- `json-server` și `frontend/db.json` au fost eliminate din proiect;
+- API-ul propriu se află în `backend/` (`src/server.js`, `src/app.js`, `src/validation.js`, `src/routes/trasee.js`);
+- toate cele cinci rute REST sunt implementate pentru `/trasee` (`GET /trasee`, `GET /trasee/:id`, `POST /trasee`, `PATCH /trasee/:id`, `DELETE /trasee/:id`), alături de `GET /health`;
+- datele sunt validate pe server prin listă albă de câmpuri și restricții de tip/lungime în `backend/src/validation.js`;
+- datele sunt păstrate în memorie și se resetează la repornirea serverului (în Etapa 10 se mută în MariaDB);
+- CORS este configurat pe server pentru `http://localhost:5173` (sau `process.env.CORS_ORIGIN`);
+- frontendul continuă să folosească exclusiv `frontend/src/api.js`, citind mesajele `body.error` returnate de server;
+- UI-ul a fost rafinat într-un stil modern, aerisit și montan.
+
+### How to run
+
+Terminal 1 (Backend, port 3001):
+```sh
+cd backend
+npm install
+npm run dev
+```
+
+Terminal 2 (Frontend, port 5173):
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+Jurnalul AI pentru Etapa 9 este în `ai-log/etapa-09.md`.
+
+## Tabel de verificare - Etapa 9
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S9-R1 | npm run dev in backend/ starts the API on 3001 | backend/package.json, backend/src/server.js | run it and open /health |
+| S9-R2 | all five routes answer with the right codes | backend/src/routes/trasee.js | test with curl |
+| S9-R3 | invalid data returns 400 with a clear message | backend/src/validation.js | POST empty or invalid data |
+| S9-R4 | React app works with json-server removed | frontend/package.json, frontend/src/api.js | stop json-server and use Express |
+| S9-R5 | no CORS errors in the browser console | backend/src/app.js | open frontend and inspect console |
+| S9-R6 | README Stage 9 section and AI log are complete | README.md, ai-log/etapa-09.md | read |
+| S9-R7 | commit “Stage 9” pushed | GitHub commit history | verify commit history |
+
+## Lista de verificare - Etapa 9
+
+- [x] S9-R1 `npm run dev` din `backend/` pornește serverul pe portul 3001.
+- [x] S9-R2 Cele cinci rute răspund corect din `curl`, cu codurile HTTP corespunzătoare (200, 201, 204, 400, 404).
+- [x] S9-R3 O cerere cu date invalide întoarce 400 și un mesaj clar în formatul `{ "error": "..." }`.
+- [x] S9-R4 Aplicația React funcționează cu `json-server` oprit și eliminat din proiect.
+- [x] S9-R5 Consola browserului nu are erori CORS (`Access-Control-Allow-Origin: http://localhost:5173`).
+- [x] S9-R6 README-ul conține secțiunea etapei, iar `ai-log/etapa-09.md` este completat.
+- [x] S9-R7 Commit-ul `Stage 9: own backend with Express` este publicat pe GitHub.
+

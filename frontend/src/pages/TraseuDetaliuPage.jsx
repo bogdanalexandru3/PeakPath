@@ -69,7 +69,6 @@ export default function TraseuDetaliuPage() {
       const isDone = Boolean(traseu.parcurs || traseu.gata);
       const actualizat = await updateTraseu(traseu.id, {
         parcurs: !isDone,
-        gata: !isDone,
       });
       setTraseu(actualizat);
     } catch (err) {
@@ -276,6 +275,7 @@ export default function TraseuDetaliuPage() {
                     id="edit-titlu"
                     className={styles.input}
                     type="text"
+                    maxLength={100}
                     value={editData.titlu}
                     onChange={(e) => setEditData({ ...editData, titlu: e.target.value })}
                     required
@@ -289,6 +289,7 @@ export default function TraseuDetaliuPage() {
                     id="edit-masiv"
                     className={styles.input}
                     type="text"
+                    maxLength={50}
                     value={editData.masiv}
                     onChange={(e) => setEditData({ ...editData, masiv: e.target.value })}
                   />
@@ -318,6 +319,7 @@ export default function TraseuDetaliuPage() {
                     id="edit-durata"
                     className={styles.input}
                     type="text"
+                    maxLength={40}
                     placeholder="Ex: 5 — 7 ore"
                     value={editData.durata}
                     onChange={(e) => setEditData({ ...editData, durata: e.target.value })}
@@ -331,6 +333,7 @@ export default function TraseuDetaliuPage() {
                     id="edit-nivel"
                     className={styles.input}
                     type="text"
+                    maxLength={100}
                     placeholder="Ex: +1200 m / -1200 m"
                     value={editData.diferentaNivel}
                     onChange={(e) => setEditData({ ...editData, diferentaNivel: e.target.value })}
@@ -344,6 +347,7 @@ export default function TraseuDetaliuPage() {
                     id="edit-altitudine"
                     className={styles.input}
                     type="text"
+                    maxLength={100}
                     placeholder="Ex: 2544 m (Vf. Moldoveanu)"
                     value={editData.altitudineMax}
                     onChange={(e) => setEditData({ ...editData, altitudineMax: e.target.value })}
@@ -357,6 +361,7 @@ export default function TraseuDetaliuPage() {
                     id="edit-sezon"
                     className={styles.input}
                     type="text"
+                    maxLength={100}
                     placeholder="Ex: Iulie — Octombrie"
                     value={editData.sezonOptim}
                     onChange={(e) => setEditData({ ...editData, sezonOptim: e.target.value })}
@@ -369,6 +374,7 @@ export default function TraseuDetaliuPage() {
                   <textarea
                     id="edit-echipament"
                     className={styles.textarea}
+                    maxLength={120}
                     placeholder="Ex: Bocanci tehnici, cască alpinism, trusă prim-ajutor, lanternă frontală, 3L apă"
                     value={editData.echipament}
                     onChange={(e) => setEditData({ ...editData, echipament: e.target.value })}
@@ -381,6 +387,7 @@ export default function TraseuDetaliuPage() {
                   <textarea
                     id="edit-descriere"
                     className={styles.textarea}
+                    maxLength={2000}
                     style={{ minHeight: "110px" }}
                     placeholder="Note descriptive despre dificultate, pasaje cheie, peisaj..."
                     value={editData.descriere}
@@ -451,7 +458,12 @@ export default function TraseuDetaliuPage() {
               <h3>Fișă Tehnică de Drumeție</h3>
               <div className={styles.specsGrid}>
                 <div className={styles.specItem}>
-                  <span className={styles.specIcon} aria-hidden="true">⏱️</span>
+                  <span className={styles.specIconBox} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="12" cy="12" r="9" />
+                      <polyline points="12 7 12 12 15.5 14" />
+                    </svg>
+                  </span>
                   <div className={styles.specInfo}>
                     <span className={styles.specLabel}>Durată estimată</span>
                     <span className={styles.specValue}>{traseu.durata || "4 — 6 ore"}</span>
@@ -459,7 +471,12 @@ export default function TraseuDetaliuPage() {
                 </div>
 
                 <div className={styles.specItem}>
-                  <span className={styles.specIcon} aria-hidden="true">📈</span>
+                  <span className={styles.specIconBox} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
+                      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                      <polyline points="16 7 22 7 22 13" />
+                    </svg>
+                  </span>
                   <div className={styles.specInfo}>
                     <span className={styles.specLabel}>Diferență de nivel</span>
                     <span className={styles.specValue}>{traseu.diferentaNivel || "+850 m / -850 m"}</span>
@@ -467,7 +484,11 @@ export default function TraseuDetaliuPage() {
                 </div>
 
                 <div className={styles.specItem}>
-                  <span className={styles.specIcon} aria-hidden="true">⛰️</span>
+                  <span className={styles.specIconBox} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M3 20L10 7L15 15L18.5 10L22 20H3Z" strokeLinejoin="round" />
+                    </svg>
+                  </span>
                   <div className={styles.specInfo}>
                     <span className={styles.specLabel}>Altitudine maximă</span>
                     <span className={styles.specValue}>{traseu.altitudineMax || "2500 m"}</span>
@@ -475,7 +496,12 @@ export default function TraseuDetaliuPage() {
                 </div>
 
                 <div className={styles.specItem}>
-                  <span className={styles.specIcon} aria-hidden="true">☀️</span>
+                  <span className={styles.specIconBox} aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" strokeLinecap="round" />
+                    </svg>
+                  </span>
                   <div className={styles.specInfo}>
                     <span className={styles.specLabel}>Sezon optim</span>
                     <span className={styles.specValue}>{traseu.sezonOptim || "Iunie — Octombrie"}</span>

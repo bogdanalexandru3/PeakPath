@@ -31,7 +31,6 @@ export default function TraseePage() {
     };
   }, []);
 
-  // Întâi serverul, apoi state-ul: în listă ajunge doar ce s-a salvat
   async function handleAdd(traseu) {
     const creat = await createTraseu(traseu);
     setTrasee((prev) => [...prev, creat]);
@@ -63,38 +62,41 @@ export default function TraseePage() {
   const procentProgres = trasee.length > 0 ? Math.round((parcurse / trasee.length) * 100) : 0;
 
   return (
-    <div>
-      {/* Mini-panou de statistici monospace și bară de progres */}
-      <div className={styles.statsDashboard} aria-label="Statistici trasee montane">
-        <div className={styles.statsRow}>
-          <div className={styles.statPill}>
-            <span className={styles.statLabel}>TOTAL</span>
-            <span className={`${styles.statValue} mono`}>{trasee.length}</span>
+    <div className={styles.page}>
+      {/* Panou compact de statistici */}
+      <div className={styles.statsBar} aria-label="Statistici trasee montane">
+        <div className={styles.statsGrid}>
+          <div className={styles.statCard}>
+            <span className={styles.statLabel}>Total</span>
+            <strong className={styles.statValue}>{trasee.length}</strong>
           </div>
-          <div className={styles.statDivider} aria-hidden="true">/</div>
-          <div className={styles.statPill}>
-            <span className={styles.statLabel}>PLANIFICATE</span>
-            <span className={`${styles.statValue} ${styles.orangeAccent} mono`}>{planificate}</span>
-          </div>
-          <div className={styles.statDivider} aria-hidden="true">/</div>
-          <div className={styles.statPill}>
-            <span className={styles.statLabel}>PARCURSE</span>
-            <span className={`${styles.statValue} ${styles.emeraldAccent} mono`}>{parcurse}</span>
-          </div>
-          <div className={`${styles.statBadge} mono`}>
-            <span>{procentProgres}%</span>
-          </div>
-        </div>
 
-        <div className={styles.progressBarTrack} title={`Progres: ${procentProgres}% parcurs`}>
-          <div
-            className={styles.progressBarFill}
-            style={{ width: `${procentProgres}%` }}
-            role="progressbar"
-            aria-valuenow={procentProgres}
-            aria-valuemin="0"
-            aria-valuemax="100"
-          />
+          <div className={styles.statCard}>
+            <span className={styles.statLabel}>Planificate</span>
+            <strong className={`${styles.statValue} ${styles.orangeAccent}`}>{planificate}</strong>
+          </div>
+
+          <div className={styles.statCard}>
+            <span className={styles.statLabel}>Parcurse</span>
+            <strong className={`${styles.statValue} ${styles.emeraldAccent}`}>{parcurse}</strong>
+          </div>
+
+          <div className={`${styles.statCard} ${styles.progressCard}`}>
+            <div className={styles.progressTop}>
+              <span className={styles.statLabel}>Progres</span>
+              <span className={styles.statBadge}>{procentProgres}%</span>
+            </div>
+            <div className={styles.progressBarTrack} title={`Progres: ${procentProgres}% parcurs`}>
+              <div
+                className={styles.progressBarFill}
+                style={{ width: `${procentProgres}%` }}
+                role="progressbar"
+                aria-valuenow={procentProgres}
+                aria-valuemin="0"
+                aria-valuemax="100"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -104,7 +106,7 @@ export default function TraseePage() {
           <div className={styles.panelHeader}>
             <div className={styles.panelHeaderIcon} aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
             <h2>Planifică un traseu</h2>
@@ -114,9 +116,9 @@ export default function TraseePage() {
 
         <section className={`panel ${styles.trailsListPanel}`}>
           <div className={styles.panelHeader}>
-            <div className={styles.panelHeaderIcon} aria-hidden="true">
+            <div className={`${styles.panelHeaderIcon} ${styles.tealHeaderIcon}`} aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
-                <polygon points="12 2 19 21 12 17 5 21 12 2" />
+                <polygon points="12 2 19 21 12 17 5 21 12 2" strokeLinejoin="round" />
               </svg>
             </div>
             <h2>Traseele mele</h2>

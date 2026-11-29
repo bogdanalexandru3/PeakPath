@@ -1,136 +1,135 @@
 /* ==========================================================================
-   Stiluri Modul: TraseuCard (Format Polaroid Alpin)
+   Stiluri Modul: TraseuCard (Card organic tip fișă de carnet montan)
    ========================================================================== */
 
 .card {
-    flex: 0 0 220px;
-    width: 220px;
-    height: 335px;
-    box-sizing: border-box;
-    background: var(--polaroid-bg);
-    border: 1px solid var(--polaroid-border);
-    border-radius: 10px;
-    padding: 10px 10px 16px 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     box-shadow: var(--polaroid-shadow);
-    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     position: relative;
-    scroll-snap-align: start;
 }
 
 .card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     box-shadow: var(--polaroid-hover-shadow);
-    border-color: rgba(249, 115, 22, 0.45);
+    border-color: rgba(198, 99, 69, 0.45);
 }
 
 .done:hover {
-    border-color: rgba(16, 185, 129, 0.5);
+    border-color: rgba(59, 110, 92, 0.45);
 }
 
-.planificat {
-    border-top: 3px solid var(--accent-orange);
-}
-
-.done {
-    border-top: 3px solid var(--pine-emerald);
-}
-
-/* Fereastra Foto a Polaroidului */
-.photo {
-    width: 100%;
-    height: 152px;
-    background: var(--polaroid-photo-bg);
-    border-radius: 6px;
-    overflow: hidden;
+/* Antetul ilustrat cald al cardului */
+.cardHeader {
     position: relative;
-    flex-shrink: 0;
-    border: 1px solid rgba(0, 0, 0, 0.15);
+    height: 86px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    border-bottom: 1px dashed var(--border-color);
+    overflow: hidden;
 }
 
-.photoArt {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    inset: 0;
+.planificat .cardHeader {
+    background: linear-gradient(180deg, rgba(198, 99, 69, 0.09) 0%, rgba(236, 231, 220, 0.45) 100%);
+    color: var(--accent-orange);
+}
+
+.done .cardHeader {
+    background: linear-gradient(180deg, rgba(59, 110, 92, 0.11) 0%, rgba(230, 240, 236, 0.45) 100%);
+    color: var(--pine-emerald);
+}
+
+:root[data-theme="dark"] .planificat .cardHeader {
+    background: linear-gradient(180deg, rgba(217, 126, 97, 0.16) 0%, rgba(30, 34, 29, 0.7) 100%);
+}
+
+:root[data-theme="dark"] .done .cardHeader {
+    background: linear-gradient(180deg, rgba(111, 161, 142, 0.18) 0%, rgba(30, 34, 29, 0.7) 100%);
 }
 
 .mountainSvg {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    display: block;
+    pointer-events: none;
 }
 
-.photoOverlay {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
+.badgesRow {
+    position: relative;
     z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
 }
 
-/* Ștampile stare pe foto */
+/* Etichete de stare pe card */
 .stampParcurs {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    background: rgba(16, 185, 129, 0.92);
-    color: #FFFFFF;
-    border: 1px solid rgba(16, 185, 129, 1);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--pine-emerald);
+    color: #FCFBF8;
 }
 
 .tagPlanificat {
     display: inline-flex;
     align-items: center;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    background: rgba(249, 115, 22, 0.92);
-    color: #FFFFFF;
-    border: 1px solid rgba(249, 115, 22, 1);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    gap: 0.35rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--card-bg);
+    color: var(--accent-orange);
+    border: 1px solid rgba(198, 99, 69, 0.28);
 }
 
-/* Marginea Inferioară a Polaroidului ("Chin") */
-.chin {
+.planDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-orange);
+}
+
+/* Corpul cardului */
+.cardBody {
     flex: 1;
+    padding: 16px 17px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding-top: 10px;
-    min-height: 0;
+    gap: 14px;
 }
 
 .info {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
     min-width: 0;
 }
 
-/* Titlul din card devine Link în Etapa 8 */
 .title {
     display: block;
     font-family: var(--font-display);
-    font-size: 0.96rem;
-    font-weight: 800;
+    font-size: 1.12rem;
+    font-weight: 600;
     color: var(--text-color);
-    line-height: 1.28;
+    line-height: 1.3;
     text-decoration: none;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -138,40 +137,48 @@
     overflow: hidden;
     text-overflow: ellipsis;
     word-break: break-word;
-    transition: color 0.2s ease;
+    transition: color 0.18s ease;
 }
 
 .title:hover {
     color: var(--accent-orange);
-    text-decoration: underline;
 }
 
 .done .title:hover {
     color: var(--pine-emerald);
 }
 
-.masiv {
-    display: inline-flex;
+.metaList {
+    display: flex;
     align-items: center;
-    gap: 0.3rem;
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.85rem;
 }
 
+.metaChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.metaChip svg {
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+/* Bara inferioară de acțiuni */
 .actionsRow {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--polaroid-border);
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-color);
 }
 
-/* Checkbox circular tip waypoint */
 .toggleLabel {
     display: inline-flex;
     align-items: center;
@@ -184,37 +191,35 @@
 .toggleLabel input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
     flex-shrink: 0;
     border-radius: 50%;
-    border: 2px solid var(--border-color);
-    background-color: var(--card-bg);
+    border: 1.6px solid var(--border-color);
+    background-color: var(--bg-color);
     cursor: pointer;
     display: grid;
     place-content: center;
-    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: all 0.18s ease;
     margin: 0;
 }
 
 .toggleLabel input[type="checkbox"]:hover {
     border-color: var(--pine-emerald);
-    transform: scale(1.1);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    box-shadow: 0 0 0 3px var(--pine-emerald-soft);
 }
 
 .toggleLabel input[type="checkbox"]:checked {
-    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-    border-color: #10B981;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+    background: var(--pine-emerald);
+    border-color: var(--pine-emerald);
 }
 
 .toggleLabel input[type="checkbox"]::before {
     content: "";
-    width: 8px;
+    width: 7.5px;
     height: 4.5px;
-    border-left: 2px solid #FFFFFF;
-    border-bottom: 2px solid #FFFFFF;
+    border-left: 1.8px solid #FCFBF8;
+    border-bottom: 1.8px solid #FCFBF8;
     transform: rotate(-45deg) translate(0.5px, -0.5px) scale(0);
     transition: transform 0.15s ease-in-out;
 }
@@ -224,14 +229,39 @@
 }
 
 .statusText {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-family: var(--font-body);
+    font-size: 0.81rem;
+    font-weight: 500;
     color: var(--text-muted);
 }
 
 .done .statusText {
     color: var(--pine-emerald);
+    font-weight: 600;
+}
+
+.rightActions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.detailsChip {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    text-decoration: none;
+    transition: all 0.18s ease;
+}
+
+.detailsChip:hover {
+    color: var(--pine-emerald);
+    border-color: var(--pine-emerald);
+    background: var(--pine-emerald-soft);
 }
 
 .deleteBtn {
@@ -239,20 +269,16 @@
     align-items: center;
     justify-content: center;
     padding: 0.35rem;
-    border-radius: 6px;
+    border-radius: 999px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--text-muted);
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: all 0.18s ease;
 }
 
 .deleteBtn:hover {
     color: var(--error-color);
-    background: rgba(220, 38, 38, 0.1);
-    border-color: rgba(220, 38, 38, 0.25);
-}
-
-.deleteBtn:hover svg {
-    transform: scale(1.15);
+    background: var(--error-bg);
+    border-color: var(--error-border);
 }

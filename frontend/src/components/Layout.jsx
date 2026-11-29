@@ -3,10 +3,7 @@ import { Link, NavLink, Outlet } from "react-router-dom";
 import styles from "./Layout.module.css";
 
 function temaInitiala() {
-  if (typeof window === "undefined") return "dark";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return "light";
 }
 
 function navClass({ isActive }) {
@@ -27,39 +24,36 @@ export default function Layout() {
   }
 
   return (
-    <>
+    <div className={styles.appShell}>
       <header className={styles.header}>
         <div className={styles.inner}>
           <div className={styles.brandGroup}>
             <Link to="/" className={styles.brandLink} title="PeakPath — Pagina principală">
-              {/* Pictogramă creastă montană minimalistă */}
-              <svg
-                className={styles.logoIcon}
-                viewBox="0 0 32 32"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 26L13.5 8L19 17L23 11L29 26H3Z"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M13.5 8L16.5 13.5M23 11L25 15.5"
-                  stroke="var(--accent-orange)"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M10 26L13.5 19L17 26"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  opacity="0.5"
-                />
-              </svg>
-              <span className={styles.logoText}>PEAKPATH</span>
+              <span className={styles.logoMark} aria-hidden="true">
+                <svg
+                  className={styles.logoIcon}
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M4 25L13.5 8L19 17L23 11.5L28 25H4Z"
+                    stroke="currentColor"
+                    strokeWidth="2.3"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M13.5 8L16.5 13.5M23 11.5L25 15.5"
+                    stroke="var(--accent-orange)"
+                    strokeWidth="2.3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              <span className={styles.brandTextWrap}>
+                <span className={styles.logoText}>PeakPath</span>
+                <span className={styles.brandTag}>Jurnal Alpin</span>
+              </span>
             </Link>
           </div>
 
@@ -67,14 +61,21 @@ export default function Layout() {
             {/* Navigație conform Etapa 8: marcaj automat NavLink și data-testid="nav" */}
             <nav className={styles.nav} data-testid="nav" aria-label="Navigație principală">
               <NavLink to="/" end className={navClass}>
-                Trasee
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                  <path d="M3 16L8.5 6L12.5 12L15 8.5L17.5 16H3Z" strokeLinejoin="round" />
+                </svg>
+                <span>Trasee</span>
               </NavLink>
               <NavLink to="/despre" className={navClass}>
-                Despre
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7.2" />
+                  <path d="M10 9v4.5M10 6.5h.01" strokeLinecap="round" />
+                </svg>
+                <span>Despre</span>
               </NavLink>
             </nav>
 
-            {/* Comutator elegant de temă */}
+            {/* Comutator de temă */}
             <button
               className={styles.themeToggle}
               onClick={handleTema}
@@ -83,7 +84,16 @@ export default function Layout() {
               type="button"
             >
               <span className={styles.themeToggleIcon} aria-hidden="true">
-                {tema === "dark" ? "☀️" : "🌙"}
+                {tema === "dark" ? (
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9">
+                    <circle cx="10" cy="10" r="3.8" />
+                    <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" strokeLinecap="round" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9">
+                    <path d="M17.1 11.9A7.2 7.2 0 0 1 8.1 2.9a7.2 7.2 0 1 0 9 9z" strokeLinejoin="round" />
+                  </svg>
+                )}
               </span>
               <span>{tema === "dark" ? "Mod luminos" : "Mod întunecat"}</span>
             </button>
@@ -96,10 +106,17 @@ export default function Layout() {
       </main>
 
       <footer className={styles.footer}>
-        <p>
-          <strong>PeakPath</strong> — Jurnal de Expediție Montană · Proiect Tehnologii Web
-        </p>
+        <div className={styles.footerInner}>
+          <div className={styles.footerBrand}>
+            <span className={styles.footerDot} aria-hidden="true"></span>
+            <strong>PeakPath</strong>
+            <span>— Jurnal de Expediție Montană</span>
+          </div>
+          <p className={styles.footerMeta}>
+            Node.js & Express 5 REST API · React 19 · Proiect Tehnologii Web
+          </p>
+        </div>
       </footer>
-    </>
+    </div>
   );
 }
