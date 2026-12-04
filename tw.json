@@ -3,7 +3,8 @@
   "title": "titlu",
   "done": "parcurs",
   "sample": {
-    "masiv": "Bucegi",
-    "dificultate": "mediu"
-  }
+    "dificultate": "mediu",
+    "masiv_id": 1
+  },
+  "categories": "masive"
 }

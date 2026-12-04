@@ -43,13 +43,19 @@ export default function TraseuCard({ traseu, task, onToggle, onDelete }) {
         </svg>
 
         <div className={styles.badgesRow}>
-          <span
-            className={`badge badge-${dificultate.className}`}
-            title={`Dificultate: ${dificultate.label || dificultate.text} (${dificultate.markText})`}
-          >
-            <span className="trail-mark-symbol" aria-hidden="true">{dificultate.symbol}</span>
-            <span>{dificultate.label || dificultate.text}</span>
-          </span>
+          <div className={styles.leftBadges}>
+            <span
+              className={`badge badge-${dificultate.className}`}
+              title={`Dificultate: ${dificultate.label || dificultate.text} (${dificultate.markText})`}
+            >
+              <span className="trail-mark-symbol" aria-hidden="true">{dificultate.symbol}</span>
+              <span>{dificultate.label || dificultate.text}</span>
+            </span>
+
+            {item.masiv_nume && (
+              <span className={styles.categorie}>{item.masiv_nume}</span>
+            )}
+          </div>
 
           {isDone ? (
             <span className={styles.stampParcurs} aria-label="Status: Parcurs">
@@ -79,25 +85,28 @@ export default function TraseuCard({ traseu, task, onToggle, onDelete }) {
             <span data-testid="item-title">{item.titlu}</span>
           </Link>
 
-          <div className={styles.metaList}>
-            <span className={styles.metaChip}>
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span>{item.masiv || "Munții Carpați"}</span>
-            </span>
+          {(item.durata || item.altitudine_max) && (
+            <div className={styles.metaList}>
+              {item.durata && (
+                <span className={styles.metaChip}>
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <polyline points="12 7 12 12 15.5 14" />
+                  </svg>
+                  <span>{item.durata}</span>
+                </span>
+              )}
 
-            {item.durata && (
-              <span className={styles.metaChip}>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <polyline points="12 7 12 12 15.5 14" />
-                </svg>
-                <span>{item.durata}</span>
-              </span>
-            )}
-          </div>
+              {item.altitudine_max && (
+                <span className={styles.metaChip}>
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                    <path d="M3 20L10 7L15 15L18.5 10L22 20H3Z" strokeLinejoin="round" />
+                  </svg>
+                  <span>{item.altitudine_max}</span>
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Bara de acțiuni inferioară */}

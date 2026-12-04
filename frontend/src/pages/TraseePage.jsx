@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import TraseuForm from "../components/TraseuForm.jsx";
 import TraseeList from "../components/TraseeList.jsx";
-import { createTraseu, deleteTraseu, fetchTrasee, updateTraseu } from "../api.js";
+import {
+  createTraseu,
+  deleteTraseu,
+  fetchMasive,
+  fetchTrasee,
+  updateTraseu,
+} from "../api.js";
 import styles from "./TraseePage.module.css";
 
 export default function TraseePage() {
   const [trasee, setTrasee] = useState([]);
+  const [masive, setMasive] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -15,8 +22,15 @@ export default function TraseePage() {
 
     async function load() {
       try {
-        const data = await fetchTrasee();
-        if (!ignore) setTrasee(data);
+        // cele două cereri pleacă în paralel
+        const [dateTrasee, dateMasive] = await Promise.all([
+          fetchTrasee(),
+          fetchMasive(),
+        ]);
+        if (!ignore) {
+          setTrasee(dateTrasee);
+          setMasive(dateMasive);
+        }
       } catch (err) {
         if (!ignore) setError(err.message);
       } finally {
@@ -33,7 +47,7 @@ export default function TraseePage() {
 
   async function handleAdd(traseu) {
     const creat = await createTraseu(traseu);
-    setTrasee((prev) => [...prev, creat]);
+    setTrasee((prev) => [creat, ...prev]); // cele mai noi primele, ca la server
   }
 
   async function handleToggle(id) {
@@ -111,7 +125,7 @@ export default function TraseePage() {
             </div>
             <h2>Planifică un traseu</h2>
           </div>
-          <TraseuForm onAdd={handleAdd} />
+          <TraseuForm masive={masive} onSubmit={handleAdd} />
         </section>
 
         <section className={`panel ${styles.trailsListPanel}`}>

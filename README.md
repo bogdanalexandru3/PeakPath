@@ -5,11 +5,18 @@
 PeakPath este o aplicație web care funcționează ca un jurnal de drumeții, permițând utilizatorilor să își țină evidența traseelor montane.
 
 ## Modul de rulare
-Aplicația este împărțită în `backend/` (API Express pe portul `3001`) și `frontend/` (React cu Vite pe portul `5173`):
+Aplicația este împărțită în baza de date MariaDB (`docker-compose.yml`), `backend/` (API Express pe portul `3001`) și `frontend/` (React cu Vite pe portul `5173`):
+
+Pasul 1 (Baza de date MariaDB în Docker):
+```sh
+cp .env.example .env
+docker compose up -d
+```
 
 Terminal 1 (Backend):
 ```sh
 cd backend
+cp .env.example .env
 npm install
 npm run dev
 ```
@@ -21,7 +28,7 @@ npm install
 npm run dev
 ```
 
-Deschideți adresa afișată în terminal, de obicei `http://localhost:5173`.
+Deschideți adresa afișată în terminal, de obicei `http://localhost:5173`. Pentru resetarea bazei de date la datele inițiale din `database/schema.sql`, rulați `docker compose down -v && docker compose up -d`.
 
 ## Modelul de Date
 * **Nume:** Numele traseului (Text)
@@ -44,7 +51,8 @@ Deschideți adresa afișată în terminal, de obicei `http://localhost:5173`.
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
-- [ ] Stage 10: MariaDB and full CRUD
+- [x] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT
 
 ## Tabel de verificare - Etapa 1
 
@@ -218,7 +226,8 @@ and an about page, plus a 404 page. Component styles moved to CSS Modules.
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
-- [ ] Stage 10: MariaDB and full CRUD
+- [x] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT
 
 Jurnalul AI pentru Etapa 8 este în `ai-log/etapa-08.md`.
 
@@ -296,4 +305,61 @@ Jurnalul AI pentru Etapa 9 este în `ai-log/etapa-09.md`.
 - [x] S9-R5 Consola browserului nu are erori CORS (`Access-Control-Allow-Origin: http://localhost:5173`).
 - [x] S9-R6 README-ul conține secțiunea etapei, iar `ai-log/etapa-09.md` este completat.
 - [x] S9-R7 Commit-ul `Stage 9: own backend with Express` este publicat pe GitHub.
+
+## Stage 10: MariaDB and full CRUD
+
+MariaDB runs in Docker. Data lives in three tables (`users`, `masive`, `trasee`), with primary and foreign keys (`ON DELETE CASCADE` for `user_id`, `ON DELETE SET NULL` for `masiv_id`), `ENUM('ușor', 'mediu', 'dificil')`, `BOOLEAN`, parameterized queries, and a `LEFT JOIN` that brings the mountain massif name (`masiv_nume`) with every trail. Editing and deleting are also available on the detail page via the reusable `TraseuForm` component.
+
+```sh
+cp .env.example .env
+docker compose up -d
+```
+
+For the backend (`backend/.env` must match the database credentials from `.env`):
+```sh
+cd backend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+To reset the database back to the initial seed data in `database/schema.sql`:
+```sh
+docker compose down -v
+docker compose up -d
+```
+
+### Status
+- [x] Stage 9: own backend with Express
+- [x] Stage 10: MariaDB and full CRUD
+- [ ] Stage 11: authentication with JWT
+
+Jurnalul AI pentru Etapa 10 este în `ai-log/etapa-10.md`.
+
+## Tabel de verificare - Etapa 10
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S10-R1 | three tables with primary and foreign keys | [database/schema.sql#L17-L49](database/schema.sql#L17-L49) | read / `SHOW TABLES`, `information_schema` |
+| S10-R2 | data survives server and container restart | [docker-compose.yml#L17-L30](docker-compose.yml#L17-L30) (volume `db_data`) | restart Node & Docker, refresh |
+| S10-R3 | list shows the category name via JOIN | [backend/src/routes/trasee.js#L10-L18](backend/src/routes/trasee.js#L10-L18) (`SELECT_TRASEU`), [backend/src/routes/masive.js](backend/src/routes/masive.js) | open the list / `GET /masive` |
+| S10-R4 | add, edit, toggle, delete from the UI | [frontend/src/pages/TraseuDetaliuPage.jsx#L47-L64](frontend/src/pages/TraseuDetaliuPage.jsx#L47-L64), [TraseuDetaliuPage.jsx#L190-L356](frontend/src/pages/TraseuDetaliuPage.jsx#L190-L356), [TraseuForm.jsx](frontend/src/components/TraseuForm.jsx) | try each action from the UI |
+| S10-R5 | no SQL built from client values | [backend/src/routes/trasee.js#L25-L126](backend/src/routes/trasee.js#L25-L126) (all queries use `?`) | search for `${` in queries / test SQLi |
+| S10-R6 | `.env` not on GitHub, app user is not root | [.gitignore](.gitignore), [backend/.gitignore](backend/.gitignore), [.env.example](.env.example), [backend/.env.example](backend/.env.example) | repo file list / `git status` |
+| S10-R7 | `compose up` starts the DB, `down -v` resets it | [docker-compose.yml](docker-compose.yml), [database/schema.sql](database/schema.sql) | run both commands |
+| S10-R8 | README Stage 10 section + AI log | [README.md](#stage-10-mariadb-and-full-crud), [ai-log/etapa-10.md](ai-log/etapa-10.md) | read |
+| S10-R9 | commit “Stage 10” pushed | [GitHub commit history](https://github.com/bogdanalexandru3/PeakPath/commits/main) | commit history |
+
+## Lista de verificare - Etapa 10
+
+- [x] S10-R1 Există trei tabele (`users`, `masive`, `trasee`), cu chei primare și chei străine.
+- [x] S10-R2 Datele rămân după repornirea serverului și a containerului.
+- [x] S10-R3 Lista afișează numele categoriei (`masiv_nume`), adus prin `LEFT JOIN`.
+- [x] S10-R4 Adăugarea, modificarea, bifarea și ștergerea funcționează din interfață.
+- [x] S10-R5 Nicio interogare nu construiește SQL din valori primite de la client.
+- [x] S10-R6 `.env` nu este pe GitHub, iar aplicația nu se conectează cu `root`.
+- [x] S10-R7 `docker compose up -d` pornește baza de date, iar `docker compose down -v` o resetează la datele de test.
+- [x] S10-R8 README-ul conține secțiunea etapei, iar `ai-log/etapa-10.md` este completat.
+- [ ] S10-R9 Commit-ul `Stage 10: MariaDB and full CRUD` este publicat pe GitHub.
+
 

@@ -43,8 +43,13 @@ export function deleteTraseu(id) {
   return request(`/trasee/${id}`, { method: "DELETE" });
 }
 
+export function fetchMasive() {
+  return request("/masive");
+}
+
 export const fetchTasks = fetchTrasee;
 export const fetchTask = fetchTraseu;
 export const createTask = createTraseu;
 export const updateTask = updateTraseu;
 export const deleteTask = deleteTraseu;
+export const fetchCategorii = fetchMasive;

@@ -3,26 +3,10 @@ export const DIFICULTATI = ["ușor", "mediu", "dificil"];
 export const PRIORITATI = DIFICULTATI;
 
 export const TITLU_MAX = 100;
-export const MASIV_MAX = 50;
 export const DURATA_MAX = 40;
-export const ECHIPAMENT_MAX = 120;
+export const ECHIPAMENT_MAX = 255;
 export const DESCRIERE_MAX = 2000;
 export const EXTRA_TEXT_MAX = 100;
-
-export const DEFAULT_TRASEU = {
-  masiv: "Munții Bucegi",
-  dificultate: "mediu",
-  durata: "4 — 6 ore",
-  echipament: "Bocanci de munte, trusă prim-ajutor, apă",
-  parcurs: false,
-};
-
-// Id-urile din adresă vin ca text; se acceptă doar numere întregi pozitive
-export function parseId(value) {
-  if (typeof value === "boolean" || Array.isArray(value)) return null;
-  const id = Number(value);
-  return Number.isInteger(id) && id > 0 ? id : null;
-}
 
 // partial = true pentru PATCH (se verifică doar câmpurile trimise)
 export function valideazaTraseu(body, { partial = false } = {}) {
@@ -43,49 +27,13 @@ export function valideazaTraseu(body, { partial = false } = {}) {
     }
   }
 
-  if (body.masiv !== undefined) {
-    if (typeof body.masiv !== "string") {
-      erori.push("masiv trebuie să fie text");
-    } else if (body.masiv.trim().length > MASIV_MAX) {
-      erori.push(`masiv are maximum ${MASIV_MAX} de caractere`);
-    } else {
-      date.masiv = body.masiv.trim() || DEFAULT_TRASEU.masiv;
-    }
-  } else if (!partial) {
-    date.masiv = DEFAULT_TRASEU.masiv;
-  }
-
   if (!partial || body.dificultate !== undefined) {
-    const d = body.dificultate ?? DEFAULT_TRASEU.dificultate;
+    const d = body.dificultate ?? "mediu";
     if (typeof d !== "string" || !DIFICULTATI.includes(d)) {
       erori.push(`dificultate trebuie să fie una din: ${DIFICULTATI.join(", ")}`);
     } else {
       date.dificultate = d;
     }
-  }
-
-  if (body.durata !== undefined) {
-    if (typeof body.durata !== "string") {
-      erori.push("durata trebuie să fie text");
-    } else if (body.durata.trim().length > DURATA_MAX) {
-      erori.push(`durata are maximum ${DURATA_MAX} de caractere`);
-    } else {
-      date.durata = body.durata.trim() || DEFAULT_TRASEU.durata;
-    }
-  } else if (!partial) {
-    date.durata = DEFAULT_TRASEU.durata;
-  }
-
-  if (body.echipament !== undefined) {
-    if (typeof body.echipament !== "string") {
-      erori.push("echipament trebuie să fie text");
-    } else if (body.echipament.trim().length > ECHIPAMENT_MAX) {
-      erori.push(`echipament are maximum ${ECHIPAMENT_MAX} de caractere`);
-    } else {
-      date.echipament = body.echipament.trim() || DEFAULT_TRASEU.echipament;
-    }
-  } else if (!partial) {
-    date.echipament = DEFAULT_TRASEU.echipament;
   }
 
   if (body.parcurs !== undefined) {
@@ -95,27 +43,39 @@ export function valideazaTraseu(body, { partial = false } = {}) {
       date.parcurs = body.parcurs;
     }
   } else if (!partial) {
-    date.parcurs = DEFAULT_TRASEU.parcurs;
+    date.parcurs = false;
   }
 
-  if (body.descriere !== undefined) {
-    if (typeof body.descriere !== "string") {
-      erori.push("descriere trebuie să fie text");
-    } else if (body.descriere.trim().length > DESCRIERE_MAX) {
-      erori.push(`descriere are maximum ${DESCRIERE_MAX} de caractere`);
+  // null sau lipsă înseamnă fără masiv (categorie)
+  if (!partial || body.masiv_id !== undefined) {
+    const m = body.masiv_id ?? null;
+    if (m !== null && (!Number.isInteger(m) || m <= 0)) {
+      erori.push("masiv_id trebuie să fie un id valid sau null");
     } else {
-      date.descriere = body.descriere.trim();
+      date.masiv_id = m;
     }
   }
 
-  for (const camp of ["diferentaNivel", "altitudineMax", "sezonOptim"]) {
+  // Câmpuri opționale specifice domeniului PeakPath
+  const campuriOptionale = [
+    ["durata", DURATA_MAX],
+    ["echipament", ECHIPAMENT_MAX],
+    ["descriere", DESCRIERE_MAX],
+    ["diferenta_nivel", EXTRA_TEXT_MAX],
+    ["altitudine_max", EXTRA_TEXT_MAX],
+    ["sezon_optim", EXTRA_TEXT_MAX],
+  ];
+
+  for (const [camp, maxLen] of campuriOptionale) {
     if (body[camp] !== undefined) {
-      if (typeof body[camp] !== "string") {
-        erori.push(`${camp} trebuie să fie text`);
-      } else if (body[camp].trim().length > EXTRA_TEXT_MAX) {
-        erori.push(`${camp} are maximum ${EXTRA_TEXT_MAX} de caractere`);
+      if (body[camp] === null) {
+        date[camp] = null;
+      } else if (typeof body[camp] !== "string") {
+        erori.push(`${camp} trebuie să fie text sau null`);
+      } else if (body[camp].trim().length > maxLen) {
+        erori.push(`${camp} are maximum ${maxLen} de caractere`);
       } else {
-        date[camp] = body[camp].trim();
+        date[camp] = body[camp].trim() || null;
       }
     }
   }
@@ -125,3 +85,9 @@ export function valideazaTraseu(body, { partial = false } = {}) {
 
 export const valideazaTask = valideazaTraseu;
 
+// Id-urile din adresă vin ca text; se acceptă doar numere întregi pozitive
+export function parseId(value) {
+  if (typeof value === "boolean" || Array.isArray(value)) return null;
+  const id = Number(value);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}

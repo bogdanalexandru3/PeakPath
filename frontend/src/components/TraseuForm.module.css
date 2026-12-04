@@ -65,12 +65,16 @@
     transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
-.inputWithIcon input::placeholder {
+.inputWithIcon input::placeholder,
+.plainInput::placeholder,
+.textarea::placeholder {
     color: var(--text-muted);
     opacity: 0.72;
 }
 
-.inputWithIcon input:focus {
+.inputWithIcon input:focus,
+.plainInput:focus,
+.textarea:focus {
     outline: none;
     background-color: var(--card-bg);
     border-color: var(--pine-emerald);
@@ -85,6 +89,41 @@
 .inputWithIcon input[aria-invalid="true"] {
     border-color: var(--error-color);
     box-shadow: 0 0 0 3px rgba(180, 65, 46, 0.14);
+}
+
+/* Câmpuri simple și textarea pentru modul de editare detaliată */
+.extraFields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.extraGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.plainInput,
+.textarea {
+    width: 100%;
+    padding: 0.72rem 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 96px;
+    line-height: 1.55;
 }
 
 /* Selector Dificultate Segmentat */
@@ -134,14 +173,14 @@
 /* Select nativ compatibil */
 .tacticalSelect {
     width: 100%;
-    margin-top: 0.35rem;
-    padding: 0.65rem 0.85rem;
+    margin-top: 0.25rem;
+    padding: 0.68rem 0.85rem;
     border: 1px solid var(--border-color);
     border-radius: 12px;
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: var(--font-body);
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     font-weight: 500;
     cursor: pointer;
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
@@ -149,8 +188,34 @@
 
 .tacticalSelect:focus {
     outline: none;
+    background-color: var(--card-bg);
     border-color: var(--pine-emerald);
     box-shadow: 0 0 0 3px var(--pine-emerald-soft);
+}
+
+/* Etapa 10: rândul cu bifa „Finalizat”, pe o singură linie */
+.form .checkbox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 0.75rem 0.95rem;
+    border-radius: 12px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--pine-emerald);
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
 /* Banner eroare */
@@ -173,4 +238,10 @@
     color: inherit;
     font-size: 0.85rem;
     font-weight: 500;
+}
+
+@media (max-width: 640px) {
+    .extraGrid {
+        grid-template-columns: 1fr;
+    }
 }

@@ -113,7 +113,7 @@ export default function Layout() {
             <span>— Jurnal de Expediție Montană</span>
           </div>
           <p className={styles.footerMeta}>
-            Node.js & Express 5 REST API · React 19 · Proiect Tehnologii Web
+            MariaDB 11.4 · Express 5 REST API · React 19 · Proiect Tehnologii Web
           </p>
         </div>
       </footer>

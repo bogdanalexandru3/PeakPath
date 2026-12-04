@@ -1,14 +1,13 @@
 import express from "express";
 import cors from "cors";
 import traseeRouter from "./routes/trasee.js";
+import masiveRouter from "./routes/masive.js";
 
 const app = express();
 
 // CORS: browserul blochează cererile de pe :5173 către :3001
 // dacă serverul nu spune explicit că le permite
-app.use(cors({
-  origin: process.env.CORS_ORIGIN ?? "http://localhost:5173"
-}));
+app.use(cors({ origin: process.env.CORS_ORIGIN || "http://localhost:5173" }));
 
 // Transformă corpul JSON al cererii în req.body
 app.use(express.json());
@@ -18,6 +17,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/trasee", traseeRouter);
+app.use("/masive", masiveRouter);
 
 // Rută necunoscută
 app.use((req, res) => {
@@ -26,6 +26,10 @@ app.use((req, res) => {
 
 // Tratare centralizată a erorilor (Express 5 trimite aici și erorile async)
 app.use((err, req, res, next) => {
+  // Cheie străină invalidă, de exemplu masiv_id inexistent
+  if (err.code === "ER_NO_REFERENCED_ROW_2") {
+    return res.status(400).json({ error: "Masivul nu există" });
+  }
   console.error(err);
   const status = err.status || 500;
   res.status(status).json({ error: status === 500 ? "Eroare internă" : err.message });

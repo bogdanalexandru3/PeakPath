@@ -33,9 +33,10 @@ export default function DesprePage() {
                 <path d="M7 9l3 3-3 3M13 15h4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <h3>API REST cu Express 5</h3>
+            <h3>MariaDB & API REST</h3>
             <p>
-              Backend propriu în Node.js și Express 5 cu cele 5 operații REST pe <code>/trasee</code>, validare pe server, listă albă de câmpuri și CORS.
+              Backend în Node.js și Express 5 conectat prin pool la baza de date MariaDB în Docker,
+              cu interogări parametrizate, <code>LEFT JOIN</code> între <code>trasee</code> și <code>masive</code> și CRUD complet.
             </p>
           </div>
 
@@ -48,7 +49,7 @@ export default function DesprePage() {
             </div>
             <h3>Arhitectură SPA & Rute</h3>
             <p>
-              Navigare rapidă fără reîncărcare de pagină prin React Router și stilizare modulară izolată cu CSS Modules.
+              Navigare rapidă fără reîncărcare de pagină prin React Router, formular refolosibil pentru adăugare și editare și stilizare izolată cu CSS Modules.
             </p>
           </div>
         </div>
@@ -60,9 +61,9 @@ export default function DesprePage() {
             <span className={styles.stackBadge}>Vite</span>
             <span className={styles.stackBadge}>React Router 7</span>
             <span className={styles.stackBadge}>CSS Modules</span>
-            <span className={`${styles.stackBadge} ${styles.tealBadge}`}>Node.js (ES Modules)</span>
-            <span className={`${styles.stackBadge} ${styles.tealBadge}`}>Express 5 REST API</span>
-            <span className={`${styles.stackBadge} ${styles.tealBadge}`}>CORS & Server Validation</span>
+            <span className={`${styles.stackBadge} ${styles.tealBadge}`}>Node.js & Express 5</span>
+            <span className={`${styles.stackBadge} ${styles.tealBadge}`}>MariaDB 11.4 (Docker)</span>
+            <span className={`${styles.stackBadge} ${styles.tealBadge}`}>mysql2 Pool & SQL Parametrizat</span>
           </div>
         </div>
       </section>

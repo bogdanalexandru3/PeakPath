@@ -1,53 +1,35 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { fetchTraseu, updateTraseu } from "../api.js";
-import { DIFICULTATI, ETICHETE_DIFICULTATE } from "../constants.js";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import TraseuForm from "../components/TraseuForm.jsx";
+import {
+  deleteTraseu,
+  fetchMasive,
+  fetchTraseu,
+  updateTraseu,
+} from "../api.js";
+import { ETICHETE_DIFICULTATE } from "../constants.js";
 import styles from "./TraseuDetaliuPage.module.css";
 
 export default function TraseuDetaliuPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [traseu, setTraseu] = useState(null);
+  const [masive, setMasive] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  // Stare pentru modul de editare
-  const [isEditing, setIsEditing] = useState(false);
-  const [editData, setEditData] = useState({
-    titlu: "",
-    masiv: "",
-    dificultate: "mediu",
-    durata: "",
-    diferentaNivel: "",
-    altitudineMax: "",
-    sezonOptim: "",
-    echipament: "",
-    descriere: "",
-  });
-  const [saving, setSaving] = useState(false);
+  const [editare, setEditare] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
-  const [saveError, setSaveError] = useState("");
 
   // Se reîncarcă când se schimbă id-ul din URL
   useEffect(() => {
     let ignore = false;
 
-    fetchTraseu(id)
-      .then((data) => {
+    Promise.all([fetchTraseu(id), fetchMasive()])
+      .then(([dateTraseu, dateMasive]) => {
         if (!ignore) {
-          setTraseu(data);
+          setTraseu(dateTraseu);
+          setMasive(dateMasive);
           setError(null);
-          // Pre-populare formular de editare
-          setEditData({
-            titlu: data.titlu || "",
-            masiv: data.masiv || "",
-            dificultate: data.dificultate || "mediu",
-            durata: data.durata || "",
-            diferentaNivel: data.diferentaNivel || "",
-            altitudineMax: data.altitudineMax || "",
-            sezonOptim: data.sezonOptim || "",
-            echipament: data.echipament || "",
-            descriere: data.descriere || "",
-          });
         }
       })
       .catch((err) => {
@@ -62,77 +44,36 @@ export default function TraseuDetaliuPage() {
     };
   }, [id]);
 
-  // Schimbare stare parcurs / planificat
-  async function handleToggleStatus() {
-    if (!traseu) return;
+  // „Modifică” din CRUD
+  async function handleSave(modificari) {
+    const actualizat = await updateTraseu(traseu.id, modificari);
+    setTraseu(actualizat);
+    setEditare(false);
+    setSaveSuccess(true);
+  }
+
+  // „Șterge” din CRUD (din pagina de detaliu)
+  async function handleDelete() {
+    if (!window.confirm(`Ștergi „${traseu.titlu}”?`)) return;
     try {
-      const isDone = Boolean(traseu.parcurs || traseu.gata);
-      const actualizat = await updateTraseu(traseu.id, {
-        parcurs: !isDone,
-      });
-      setTraseu(actualizat);
+      await deleteTraseu(traseu.id);
+      navigate("/"); // înapoi la listă după ștergere
     } catch (err) {
       setError(err.message);
     }
   }
 
-  // Pornire mod editare
-  function handleStartEdit() {
+  // Schimbare rapidă stare parcurs / planificat
+  async function handleToggleStatus() {
     if (!traseu) return;
-    setEditData({
-      titlu: traseu.titlu || "",
-      masiv: traseu.masiv || "",
-      dificultate: traseu.dificultate || "mediu",
-      durata: traseu.durata || "",
-      diferentaNivel: traseu.diferentaNivel || "",
-      altitudineMax: traseu.altitudineMax || "",
-      sezonOptim: traseu.sezonOptim || "",
-      echipament: traseu.echipament || "",
-      descriere: traseu.descriere || "",
-    });
-    setSaveError("");
-    setSaveSuccess(false);
-    setIsEditing(true);
-  }
-
-  // Anulare editare
-  function handleCancelEdit() {
-    setIsEditing(false);
-    setSaveError("");
-  }
-
-  // Salvare modificări pe server
-  async function handleSaveEdit(e) {
-    e.preventDefault();
-    if (!editData.titlu.trim()) {
-      setSaveError("Denumirea traseului este obligatorie.");
-      return;
-    }
-
-    setSaving(true);
-    setSaveError("");
-
     try {
       const actualizat = await updateTraseu(traseu.id, {
-        titlu: editData.titlu.trim(),
-        masiv: editData.masiv.trim() || "Munții Carpați",
-        dificultate: editData.dificultate,
-        durata: editData.durata.trim() || "4 — 6 ore",
-        diferentaNivel: editData.diferentaNivel.trim() || "+800 m / -800 m",
-        altitudineMax: editData.altitudineMax.trim() || "2000 m",
-        sezonOptim: editData.sezonOptim.trim() || "Iunie — Octombrie",
-        echipament: editData.echipament.trim() || "Bocanci de munte, trusă prim-ajutor, apă",
-        descriere: editData.descriere.trim(),
+        parcurs: !traseu.parcurs,
       });
-
       setTraseu(actualizat);
-      setIsEditing(false);
-      setSaveSuccess(true);
-      setTimeout(() => setSaveSuccess(false), 4000);
+      setError(null);
     } catch (err) {
-      setSaveError(err.message);
-    } finally {
-      setSaving(false);
+      setError(err.message);
     }
   }
 
@@ -147,16 +88,16 @@ export default function TraseuDetaliuPage() {
     );
   }
 
-  if (error) {
+  if (error && !traseu) {
     return (
       <div className={styles.pageWrapper}>
-        <Link to="/" className={styles.back}>
-          ← Înapoi la listă
-        </Link>
         <section className="panel">
           <p className="error" data-testid="error">
             Traseul nu a putut fi încărcat: {error}
           </p>
+          <Link to="/" className={styles.back}>
+            ← Înapoi la listă
+          </Link>
         </section>
       </div>
     );
@@ -171,38 +112,22 @@ export default function TraseuDetaliuPage() {
     symbol: "▲",
     markText: "Marcaj Montan",
   };
-  const isDone = Boolean(traseu.parcurs || traseu.gata);
+  const isDone = Boolean(traseu.parcurs);
 
   return (
     <div className={styles.pageWrapper}>
-      {/* Bara superioară cu navigare și buton de editare */}
       <div className={styles.topBar}>
         <Link to="/" className={styles.back} title="Înapoi la jurnalul de trasee">
-          ← Înapoi la trasee
+          ← Înapoi la listă
         </Link>
-
-        {!isEditing && (
-          <button
-            type="button"
-            className={styles.editToggleBtn}
-            onClick={handleStartEdit}
-            title="Editează durata, echipamentul sau specificațiile traseului"
-          >
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-            </svg>
-            <span>Editează Fișa Traseului</span>
-          </button>
-        )}
       </div>
 
-      {saveSuccess && (
+      {saveSuccess && !editare && (
         <div className={styles.successToast} role="status">
           <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" aria-hidden="true">
             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
           </svg>
-          <span>Modificările au fost salvate cu succes pe server!</span>
+          <span>Modificările au fost salvate cu succes în baza de date!</span>
         </div>
       )}
 
@@ -226,12 +151,12 @@ export default function TraseuDetaliuPage() {
               {isDone ? (
                 <span className={styles.statusStamp} aria-label="Status: Parcurs">
                   <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
-                    <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                    <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
                   </svg>
                   PARCURS
                 </span>
               ) : (
-                <span className={styles.statusWaypoint} aria-label="Status: În plan">
+                <span className={styles.statusWaypoint} aria-label="Status: Planificat">
                   PLANIFICAT
                 </span>
               )}
@@ -239,200 +164,62 @@ export default function TraseuDetaliuPage() {
               <span className={styles.idBadge}>ID #{traseu.id}</span>
             </div>
 
-            <h2 className={`${styles.title}${isDone ? ` ${styles.done}` : ""}`} data-testid="detail-title">
-              {traseu.titlu}
-            </h2>
+            {!editare && (
+              <>
+                <h2
+                  className={`${styles.title}${isDone ? ` ${styles.done}` : ""}`}
+                  data-testid="detail-title"
+                >
+                  {traseu.titlu}
+                </h2>
 
-            <p className={styles.masivSub}>
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span>Masiv Montan: <strong>{traseu.masiv || "Munții Carpați"}</strong></span>
-            </p>
+                <p className={styles.masivSub}>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>
+                    Masiv Montan: <strong>{traseu.masiv_nume ?? "Fără masiv"}</strong>
+                  </span>
+                </p>
+              </>
+            )}
           </div>
         </div>
 
-        {/* Formular de Editare (dacă utilizatorul a apăsat Editează) */}
-        {isEditing ? (
+        {editare ? (
           <div className={styles.editSection}>
             <div className={styles.editHeader}>
-              <h3>Editare Fișă Traseu Montan</h3>
+              <h2>Editează traseu</h2>
             </div>
 
-            {saveError && (
-              <p className="error" style={{ marginBottom: "1rem" }}>
-                {saveError}
-              </p>
-            )}
+            <TraseuForm
+              masive={masive}
+              initial={traseu}
+              onSubmit={handleSave}
+              submitLabel="Salvează"
+              resetDupaSalvare={false}
+              arataStatus
+              arataDetaliiExtra
+            />
 
-            <form onSubmit={handleSaveEdit} className={styles.editForm}>
-              <div className={styles.editGrid}>
-                {/* Denumire */}
-                <div className={`${styles.fieldGroup} ${styles.fullWidth}`}>
-                  <label htmlFor="edit-titlu">Denumire Traseu *</label>
-                  <input
-                    id="edit-titlu"
-                    className={styles.input}
-                    type="text"
-                    maxLength={100}
-                    value={editData.titlu}
-                    onChange={(e) => setEditData({ ...editData, titlu: e.target.value })}
-                    required
-                  />
-                </div>
-
-                {/* Masiv */}
-                <div className={styles.fieldGroup}>
-                  <label htmlFor="edit-masiv">Masiv Montan</label>
-                  <input
-                    id="edit-masiv"
-                    className={styles.input}
-                    type="text"
-                    maxLength={50}
-                    value={editData.masiv}
-                    onChange={(e) => setEditData({ ...editData, masiv: e.target.value })}
-                  />
-                </div>
-
-                {/* Dificultate */}
-                <div className={styles.fieldGroup}>
-                  <label htmlFor="edit-dificultate">Grad de Dificultate</label>
-                  <select
-                    id="edit-dificultate"
-                    className={styles.select}
-                    value={editData.dificultate}
-                    onChange={(e) => setEditData({ ...editData, dificultate: e.target.value })}
-                  >
-                    {DIFICULTATI.map((d) => (
-                      <option key={d.value} value={d.value}>
-                        {d.symbol} {d.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Durată estimată */}
-                <div className={styles.fieldGroup}>
-                  <label htmlFor="edit-durata">Durată Estimată</label>
-                  <input
-                    id="edit-durata"
-                    className={styles.input}
-                    type="text"
-                    maxLength={40}
-                    placeholder="Ex: 5 — 7 ore"
-                    value={editData.durata}
-                    onChange={(e) => setEditData({ ...editData, durata: e.target.value })}
-                  />
-                </div>
-
-                {/* Diferență de nivel */}
-                <div className={styles.fieldGroup}>
-                  <label htmlFor="edit-nivel">Diferență de Nivel</label>
-                  <input
-                    id="edit-nivel"
-                    className={styles.input}
-                    type="text"
-                    maxLength={100}
-                    placeholder="Ex: +1200 m / -1200 m"
-                    value={editData.diferentaNivel}
-                    onChange={(e) => setEditData({ ...editData, diferentaNivel: e.target.value })}
-                  />
-                </div>
-
-                {/* Altitudine maximă */}
-                <div className={styles.fieldGroup}>
-                  <label htmlFor="edit-altitudine">Altitudine Maximă</label>
-                  <input
-                    id="edit-altitudine"
-                    className={styles.input}
-                    type="text"
-                    maxLength={100}
-                    placeholder="Ex: 2544 m (Vf. Moldoveanu)"
-                    value={editData.altitudineMax}
-                    onChange={(e) => setEditData({ ...editData, altitudineMax: e.target.value })}
-                  />
-                </div>
-
-                {/* Sezon optim */}
-                <div className={styles.fieldGroup}>
-                  <label htmlFor="edit-sezon">Sezon Optim</label>
-                  <input
-                    id="edit-sezon"
-                    className={styles.input}
-                    type="text"
-                    maxLength={100}
-                    placeholder="Ex: Iulie — Octombrie"
-                    value={editData.sezonOptim}
-                    onChange={(e) => setEditData({ ...editData, sezonOptim: e.target.value })}
-                  />
-                </div>
-
-                {/* Echipament recomandat */}
-                <div className={`${styles.fieldGroup} ${styles.fullWidth}`}>
-                  <label htmlFor="edit-echipament">Echipament Recomandat</label>
-                  <textarea
-                    id="edit-echipament"
-                    className={styles.textarea}
-                    maxLength={120}
-                    placeholder="Ex: Bocanci tehnici, cască alpinism, trusă prim-ajutor, lanternă frontală, 3L apă"
-                    value={editData.echipament}
-                    onChange={(e) => setEditData({ ...editData, echipament: e.target.value })}
-                  />
-                </div>
-
-                {/* Descriere / Note traseu */}
-                <div className={`${styles.fieldGroup} ${styles.fullWidth}`}>
-                  <label htmlFor="edit-descriere">Descriere & Note de Traseu</label>
-                  <textarea
-                    id="edit-descriere"
-                    className={styles.textarea}
-                    maxLength={2000}
-                    style={{ minHeight: "110px" }}
-                    placeholder="Note descriptive despre dificultate, pasaje cheie, peisaj..."
-                    value={editData.descriere}
-                    onChange={(e) => setEditData({ ...editData, descriere: e.target.value })}
-                  />
-                </div>
-              </div>
-
-              {/* Butoane Salvare / Anulare */}
-              <div className={styles.editActions}>
-                <button
-                  type="submit"
-                  className={styles.saveBtn}
-                  disabled={saving}
-                >
-                  {saving ? "Se salvează pe server..." : "Salvează Modificările"}
-                </button>
-                <button
-                  type="button"
-                  className={styles.cancelBtn}
-                  onClick={handleCancelEdit}
-                  disabled={saving}
-                >
-                  Anulează
-                </button>
-              </div>
-            </form>
+            <button
+              type="button"
+              className={styles.cancel}
+              onClick={() => setEditare(false)}
+            >
+              Renunță
+            </button>
           </div>
         ) : (
-          /* Modul de Vizualizare Normal */
           <div className={styles.body}>
-            {/* Descriere dacă există */}
             {traseu.descriere && (
               <div className={styles.descCard}>
                 <p>{traseu.descriere}</p>
               </div>
             )}
 
-            {/* Listă de definiții (dl, dt, dd) conform cerinței Etapa 8 */}
             <dl className={styles.fields}>
-              <div className={styles.fieldCard}>
-                <dt>Masiv</dt>
-                <dd>{traseu.masiv || "Munții Carpați"}</dd>
-              </div>
-
               <div className={styles.fieldCard}>
                 <dt>Dificultate</dt>
                 <dd>
@@ -443,17 +230,26 @@ export default function TraseuDetaliuPage() {
               </div>
 
               <div className={styles.fieldCard}>
-                <dt>Status</dt>
-                <dd>{isDone ? "Parcurs în expediție" : "Obiectiv planificat"}</dd>
+                <dt>Masiv</dt>
+                <dd>{traseu.masiv_nume ?? "Fără masiv"}</dd>
               </div>
 
               <div className={styles.fieldCard}>
-                <dt>ID</dt>
-                <dd className="mono">{traseu.id}</dd>
+                <dt>Status</dt>
+                <dd>{isDone ? "Parcurs" : "Planificat"}</dd>
+              </div>
+
+              <div className={styles.fieldCard}>
+                <dt>Creat la</dt>
+                <dd className={styles.dateValue}>
+                  {traseu.created_at
+                    ? new Date(traseu.created_at).toLocaleString("ro-RO")
+                    : "—"}
+                </dd>
               </div>
             </dl>
 
-            {/* Specificații tehnice de expediție reale */}
+            {/* Specificații tehnice de expediție */}
             <div className={styles.specsSection}>
               <h3>Fișă Tehnică de Drumeție</h3>
               <div className={styles.specsGrid}>
@@ -466,7 +262,7 @@ export default function TraseuDetaliuPage() {
                   </span>
                   <div className={styles.specInfo}>
                     <span className={styles.specLabel}>Durată estimată</span>
-                    <span className={styles.specValue}>{traseu.durata || "4 — 6 ore"}</span>
+                    <span className={styles.specValue}>{traseu.durata || "Nespecificat"}</span>
                   </div>
                 </div>
 
@@ -479,7 +275,7 @@ export default function TraseuDetaliuPage() {
                   </span>
                   <div className={styles.specInfo}>
                     <span className={styles.specLabel}>Diferență de nivel</span>
-                    <span className={styles.specValue}>{traseu.diferentaNivel || "+850 m / -850 m"}</span>
+                    <span className={styles.specValue}>{traseu.diferenta_nivel || "Nespecificat"}</span>
                   </div>
                 </div>
 
@@ -491,7 +287,7 @@ export default function TraseuDetaliuPage() {
                   </span>
                   <div className={styles.specInfo}>
                     <span className={styles.specLabel}>Altitudine maximă</span>
-                    <span className={styles.specValue}>{traseu.altitudineMax || "2500 m"}</span>
+                    <span className={styles.specValue}>{traseu.altitudine_max || "Nespecificat"}</span>
                   </div>
                 </div>
 
@@ -504,34 +300,60 @@ export default function TraseuDetaliuPage() {
                   </span>
                   <div className={styles.specInfo}>
                     <span className={styles.specLabel}>Sezon optim</span>
-                    <span className={styles.specValue}>{traseu.sezonOptim || "Iunie — Octombrie"}</span>
+                    <span className={styles.specValue}>{traseu.sezon_optim || "Nespecificat"}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Echipament recomandat */}
-              <div className={styles.equipmentBox}>
-                <div className={styles.equipmentTitle}>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                  </svg>
-                  <span>Echipament Montan Recomandat</span>
+              {traseu.echipament && (
+                <div className={styles.equipmentBox}>
+                  <div className={styles.equipmentTitle}>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                    <span>Echipament Montan Recomandat</span>
+                  </div>
+                  <p className={styles.equipmentText}>{traseu.echipament}</p>
                 </div>
-                <p className={styles.equipmentText}>
-                  {traseu.echipament || "Bocanci de munte, trusă de prim-ajutor, lanternă frontală, jachetă antivânt și impermeabilă, rezervă de apă."}
-                </p>
-              </div>
+              )}
             </div>
 
-            {/* Bară de acțiuni rapide */}
-            <div className={styles.actionsBar}>
+            {error && (
+              <p className="error" data-testid="error">
+                {error}
+              </p>
+            )}
+
+            {/* Butoane CRUD: Editează, Șterge, Comută Status */}
+            <div className={styles.actions}>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setSaveSuccess(false);
+                  setEditare(true);
+                }}
+                data-testid="detail-edit"
+              >
+                Editează
+              </button>
+
+              <button
+                type="button"
+                className={`btn-danger ${styles.deleteActionBtn}`}
+                onClick={handleDelete}
+                data-testid="detail-delete"
+              >
+                Șterge
+              </button>
+
               <button
                 type="button"
                 className={`${styles.toggleActionBtn}${!isDone ? ` ${styles.planificatBtn}` : ""}`}
                 onClick={handleToggleStatus}
-                title={isDone ? "Marchează traseul ca neparcurs" : "Marchează traseul ca parcurs"}
+                title={isDone ? "Marchează traseul ca planificat" : "Marchează traseul ca parcurs"}
               >
-                <span>{isDone ? "✓ Traseu Parcurs (Apasă pentru replanificare)" : "◯ Marchează ca Parcurs"}</span>
+                <span>{isDone ? "✓ Traseu Parcurs" : "◯ Marchează ca Parcurs"}</span>
               </button>
             </div>
           </div>

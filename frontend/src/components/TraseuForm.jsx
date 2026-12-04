@@ -2,13 +2,39 @@ import { useState } from "react";
 import { DIFICULTATI, TITLU_MAX } from "../constants.js";
 import styles from "./TraseuForm.module.css";
 
-// Formular controlat: state-ul React este sursa de adevăr pentru câmpuri
-export default function TraseuForm({ onAdd }) {
-  const [titlu, setTitlu] = useState("");
-  const [masiv, setMasiv] = useState("");
-  const [dificultate, setDificultate] = useState("mediu");
-  const [durata, setDurata] = useState("");
-  const [echipament, setEchipament] = useState("");
+const GOL = {
+  titlu: "",
+  dificultate: "mediu",
+  masiv_id: null,
+  parcurs: false,
+  durata: "",
+  echipament: "",
+  diferenta_nivel: "",
+  altitudine_max: "",
+  sezon_optim: "",
+  descriere: "",
+};
+
+// Folosit și la adăugare (pagina cu lista), și la editare (pagina de detaliu).
+export default function TraseuForm({
+  masive = [],
+  initial = GOL,
+  onSubmit,
+  submitLabel = "Adaugă în Jurnal",
+  resetDupaSalvare = true,
+  arataStatus = false,
+  arataDetaliiExtra = false,
+}) {
+  const [titlu, setTitlu] = useState(initial.titlu ?? "");
+  const [dificultate, setDificultate] = useState(initial.dificultate ?? "mediu");
+  const [masivId, setMasivId] = useState(initial.masiv_id ?? null);
+  const [parcurs, setParcurs] = useState(Boolean(initial.parcurs));
+  const [durata, setDurata] = useState(initial.durata ?? "");
+  const [echipament, setEchipament] = useState(initial.echipament ?? "");
+  const [diferentaNivel, setDiferentaNivel] = useState(initial.diferenta_nivel ?? "");
+  const [altitudineMax, setAltitudineMax] = useState(initial.altitudine_max ?? "");
+  const [sezonOptim, setSezonOptim] = useState(initial.sezon_optim ?? "");
+  const [descriere, setDescriere] = useState(initial.descriere ?? "");
   const [eroare, setEroare] = useState("");
   const [trimite, setTrimite] = useState(false);
 
@@ -31,19 +57,36 @@ export default function TraseuForm({ onAdd }) {
     setTrimite(true);
 
     try {
-      await onAdd({
+      const payload = {
         titlu: titlu.trim(),
-        masiv: masiv.trim() || "Munții Bucegi",
         dificultate,
-        durata: durata.trim() || "4 — 6 ore",
-        echipament: echipament.trim() || "Bocanci de munte, trusă prim-ajutor, apă",
-        parcurs: false,
-      });
-      setTitlu("");
-      setMasiv("");
-      setDificultate("mediu");
-      setDurata("");
-      setEchipament("");
+        masiv_id: masivId,
+        parcurs,
+        durata: durata.trim() || null,
+        echipament: echipament.trim() || null,
+      };
+
+      if (arataDetaliiExtra) {
+        payload.diferenta_nivel = diferentaNivel.trim() || null;
+        payload.altitudine_max = altitudineMax.trim() || null;
+        payload.sezon_optim = sezonOptim.trim() || null;
+        payload.descriere = descriere.trim() || null;
+      }
+
+      await onSubmit(payload);
+
+      if (resetDupaSalvare) {
+        setTitlu(GOL.titlu);
+        setDificultate(GOL.dificultate);
+        setMasivId(GOL.masiv_id);
+        setParcurs(GOL.parcurs);
+        setDurata(GOL.durata);
+        setEchipament(GOL.echipament);
+        setDiferentaNivel(GOL.diferenta_nivel);
+        setAltitudineMax(GOL.altitudine_max);
+        setSezonOptim(GOL.sezon_optim);
+        setDescriere(GOL.descriere);
+      }
     } catch (err) {
       setEroare(err.message);
     } finally {
@@ -53,7 +96,7 @@ export default function TraseuForm({ onAdd }) {
 
   return (
     <form className={`task-form ${styles.form}`} onSubmit={handleSubmit} noValidate data-testid="form">
-      {/* Câmp Titlu cu micro-iconiță de traseu */}
+      {/* Câmp Titlu */}
       <div className={styles.fieldGroup}>
         <label htmlFor="input-titlu">
           <span>Denumire Traseu</span>
@@ -84,43 +127,12 @@ export default function TraseuForm({ onAdd }) {
         </div>
       </div>
 
-      {/* Câmp Masiv Montan cu micro-iconiță de pin topo */}
-      <div className={styles.fieldGroup}>
-        <label htmlFor="input-masiv">
-          <span>Masiv Montan</span>
-          <span className={styles.optional}>(opțional)</span>
-        </label>
-        <div className={styles.inputWithIcon}>
-          <svg
-            className={styles.inputIcon}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="10" r="3" />
-            <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z" />
-          </svg>
-          <input
-            id="input-masiv"
-            type="text"
-            value={masiv}
-            onChange={(e) => setMasiv(e.target.value)}
-            placeholder="Ex: Bucegi / Făgăraș / Retezat"
-            maxLength={50}
-            data-testid="form-masiv"
-          />
-        </div>
-      </div>
-
       {/* Selector Dificultate - Segmented Control & Select compatibil */}
       <div className={styles.fieldGroup}>
         <label htmlFor="input-dificultate">
           <span>Grad de Dificultate</span>
         </label>
 
-        {/* Segmented control vizual tactic */}
         <div className={styles.segmentedControl} role="radiogroup" aria-label="Grad de dificultate">
           {DIFICULTATI.map((d) => {
             const isSelected = dificultate === d.value;
@@ -140,7 +152,6 @@ export default function TraseuForm({ onAdd }) {
           })}
         </div>
 
-        {/* Element select nativ pentru verificare automată și accesibilitate */}
         <select
           id="input-dificultate"
           className={styles.tacticalSelect}
@@ -151,6 +162,31 @@ export default function TraseuForm({ onAdd }) {
           {DIFICULTATI.map((d) => (
             <option key={d.value} value={d.value}>
               {d.symbol} {d.label} — {d.hint}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Selector Masiv Montan (Categorie din tabela masive) */}
+      <div className={styles.fieldGroup}>
+        <label htmlFor="input-masiv">
+          <span>Masiv Montan</span>
+          <span className={styles.optional}>(categorie)</span>
+        </label>
+        {/* valorile din select sunt text; se convertesc înapoi în număr sau null */}
+        <select
+          id="input-masiv"
+          className={styles.tacticalSelect}
+          value={masivId ?? ""}
+          onChange={(e) =>
+            setMasivId(e.target.value === "" ? null : Number(e.target.value))
+          }
+          data-testid="form-masiv_id"
+        >
+          <option value="">Fără masiv</option>
+          {masive.map((m) => (
+            <option key={m.id} value={m.id}>
+              {m.nume}
             </option>
           ))}
         </select>
@@ -210,10 +246,93 @@ export default function TraseuForm({ onAdd }) {
             value={echipament}
             onChange={(e) => setEchipament(e.target.value)}
             placeholder="Ex: Bocanci, trusă prim-ajutor, frontală"
-            maxLength={120}
+            maxLength={255}
           />
         </div>
       </div>
+
+      {/* Câmpuri tehnice suplimentare afișate în modul de editare din pagina de detaliu */}
+      {arataDetaliiExtra && (
+        <div className={styles.extraFields}>
+          <div className={styles.extraGrid}>
+            <div className={styles.fieldGroup}>
+              <label htmlFor="input-diferenta-nivel">
+                <span>Diferență de Nivel</span>
+                <span className={styles.optional}>(opțional)</span>
+              </label>
+              <input
+                id="input-diferenta-nivel"
+                className={styles.plainInput}
+                type="text"
+                value={diferentaNivel}
+                onChange={(e) => setDiferentaNivel(e.target.value)}
+                placeholder="Ex: +1200 m / -1200 m"
+                maxLength={100}
+              />
+            </div>
+
+            <div className={styles.fieldGroup}>
+              <label htmlFor="input-altitudine-max">
+                <span>Altitudine Maximă</span>
+                <span className={styles.optional}>(opțional)</span>
+              </label>
+              <input
+                id="input-altitudine-max"
+                className={styles.plainInput}
+                type="text"
+                value={altitudineMax}
+                onChange={(e) => setAltitudineMax(e.target.value)}
+                placeholder="Ex: 2544 m (Vf. Moldoveanu)"
+                maxLength={100}
+              />
+            </div>
+          </div>
+
+          <div className={styles.fieldGroup}>
+            <label htmlFor="input-sezon-optim">
+              <span>Sezon Optim</span>
+              <span className={styles.optional}>(opțional)</span>
+            </label>
+            <input
+              id="input-sezon-optim"
+              className={styles.plainInput}
+              type="text"
+              value={sezonOptim}
+              onChange={(e) => setSezonOptim(e.target.value)}
+              placeholder="Ex: Iulie — Octombrie"
+              maxLength={100}
+            />
+          </div>
+
+          <div className={styles.fieldGroup}>
+            <label htmlFor="input-descriere">
+              <span>Descriere & Note de Traseu</span>
+              <span className={styles.optional}>(opțional)</span>
+            </label>
+            <textarea
+              id="input-descriere"
+              className={styles.textarea}
+              value={descriere}
+              onChange={(e) => setDescriere(e.target.value)}
+              placeholder="Note despre traseu, pasaje cheie, puncte de belvedere..."
+              maxLength={2000}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Bifa de finalizare (afișată doar la editare pe pagina de detaliu) */}
+      {arataStatus && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={parcurs}
+            onChange={(e) => setParcurs(e.target.checked)}
+            data-testid="form-parcurs"
+          />
+          <span>Finalizat (Traseu parcurs)</span>
+        </label>
+      )}
 
       {/* Mesaj de eroare */}
       {eroare && (
@@ -237,26 +356,10 @@ export default function TraseuForm({ onAdd }) {
         {trimite ? (
           <>
             <span className="loading-spinner-btn" aria-hidden="true"></span>
-            <span>Se înregistrează...</span>
+            <span>Se salvează...</span>
           </>
         ) : (
-          <>
-            <svg
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
-            <span>Adaugă în Jurnal</span>
-          </>
+          <span>{submitLabel}</span>
         )}
       </button>
     </form>
