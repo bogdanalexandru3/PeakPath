@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import traseeRouter from "./routes/trasee.js";
 import masiveRouter from "./routes/masive.js";
+import authRouter from "./routes/auth.js";
+import { requireAuth } from "./middleware/auth.js";
 
 const app = express();
 
@@ -16,7 +18,10 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/trasee", traseeRouter);
+app.use("/auth", authRouter);
+
+// Tot ce e sub /trasee cere un token valid
+app.use("/trasee", requireAuth, traseeRouter);
 app.use("/masive", masiveRouter);
 
 // Rută necunoscută

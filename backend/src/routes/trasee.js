@@ -4,8 +4,8 @@ import { parseId, valideazaTraseu } from "../validation.js";
 
 const router = Router();
 
-// Etapa 10: utilizator demo fix. În Etapa 11 este înlocuit cu id-ul din token.
-const DEMO_USER_ID = 1;
+// Regula de proprietate: fiecare interogare filtrează după req.user.id,
+// adică după id-ul din token, niciodată după un user_id trimis de client.
 
 // JOIN cu masive, ca răspunsul să conțină și numele masivului montan
 const SELECT_TRASEU = `
@@ -37,7 +37,7 @@ async function loadTraseu(req, res) {
     res.status(400).json({ error: "Id invalid" });
     return null;
   }
-  const traseu = await getTraseu(id, DEMO_USER_ID);
+  const traseu = await getTraseu(id, req.user.id);
   if (!traseu) {
     res.status(404).json({ error: "Traseul nu există" });
     return null;
@@ -49,7 +49,7 @@ async function loadTraseu(req, res) {
 router.get("/", async (req, res) => {
   const [rows] = await pool.query(
     `${SELECT_TRASEU} WHERE t.user_id = ? ORDER BY t.parcurs ASC, t.created_at DESC, t.id DESC`,
-    [DEMO_USER_ID]
+    [req.user.id]
   );
   res.json(rows.map(mapTraseu));
 });
@@ -74,7 +74,7 @@ router.post("/", async (req, res) => {
        durata, diferenta_nivel, altitudine_max, sezon_optim, echipament, descriere
      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
-      DEMO_USER_ID,
+      req.user.id,
       date.masiv_id,
       date.titlu,
       date.parcurs,
@@ -87,7 +87,7 @@ router.post("/", async (req, res) => {
       date.descriere ?? null,
     ]
   );
-  res.status(201).json(await getTraseu(result.insertId, DEMO_USER_ID));
+  res.status(201).json(await getTraseu(result.insertId, req.user.id));
 });
 
 // PATCH /trasee/:id (modificare parțială)
@@ -108,9 +108,9 @@ router.patch("/:id", async (req, res) => {
   const set = coloane.map((col) => `${col} = ?`).join(", ");
   await pool.query(
     `UPDATE trasee SET ${set} WHERE id = ? AND user_id = ?`,
-    [...coloane.map((col) => date[col]), traseu.id, DEMO_USER_ID]
+    [...coloane.map((col) => date[col]), traseu.id, req.user.id]
   );
-  res.json(await getTraseu(traseu.id, DEMO_USER_ID));
+  res.json(await getTraseu(traseu.id, req.user.id));
 });
 
 // DELETE /trasee/:id
@@ -120,7 +120,7 @@ router.delete("/:id", async (req, res) => {
 
   await pool.query("DELETE FROM trasee WHERE id = ? AND user_id = ?", [
     traseu.id,
-    DEMO_USER_ID,
+    req.user.id,
   ]);
   res.status(204).end();
 });

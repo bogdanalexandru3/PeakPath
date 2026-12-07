@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext.jsx";
 import styles from "./Layout.module.css";
 
 function temaInitiala() {
@@ -11,6 +12,8 @@ function navClass({ isActive }) {
 }
 
 export default function Layout() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [tema, setTema] = useState(temaInitiala);
 
   useEffect(() => {
@@ -23,12 +26,21 @@ export default function Layout() {
     document.documentElement.dataset.theme = nouaTema;
   }
 
+  function handleLogout() {
+    logout();
+    navigate("/login");
+  }
+
   return (
     <div className={styles.appShell}>
       <header className={styles.header}>
         <div className={styles.inner}>
           <div className={styles.brandGroup}>
-            <Link to="/" className={styles.brandLink} title="PeakPath — Pagina principală">
+            <Link
+              to={user ? "/" : "/login"}
+              className={styles.brandLink}
+              title="PeakPath — Pagina principală"
+            >
               <span className={styles.logoMark} aria-hidden="true">
                 <svg
                   className={styles.logoIcon}
@@ -58,14 +70,16 @@ export default function Layout() {
           </div>
 
           <div className={styles.controls}>
-            {/* Navigație conform Etapa 8: marcaj automat NavLink și data-testid="nav" */}
+            {/* Navigație cu stare de autentificare, data-testid="nav" și data-testid="logout" */}
             <nav className={styles.nav} data-testid="nav" aria-label="Navigație principală">
-              <NavLink to="/" end className={navClass}>
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                  <path d="M3 16L8.5 6L12.5 12L15 8.5L17.5 16H3Z" strokeLinejoin="round" />
-                </svg>
-                <span>Trasee</span>
-              </NavLink>
+              {user && (
+                <NavLink to="/" end className={navClass}>
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                    <path d="M3 16L8.5 6L12.5 12L15 8.5L17.5 16H3Z" strokeLinejoin="round" />
+                  </svg>
+                  <span>Trasee</span>
+                </NavLink>
+              )}
               <NavLink to="/despre" className={navClass}>
                 <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
                   <circle cx="10" cy="10" r="7.2" />
@@ -73,6 +87,28 @@ export default function Layout() {
                 </svg>
                 <span>Despre</span>
               </NavLink>
+              {user ? (
+                <>
+                  <span className={styles.user}>{user.nume}</span>
+                  <button
+                    type="button"
+                    className={styles.logout}
+                    onClick={handleLogout}
+                    data-testid="logout"
+                  >
+                    Ieșire
+                  </button>
+                </>
+              ) : (
+                <>
+                  <NavLink to="/login" className={navClass}>
+                    Autentificare
+                  </NavLink>
+                  <NavLink to="/register" className={navClass}>
+                    Cont nou
+                  </NavLink>
+                </>
+              )}
             </nav>
 
             {/* Comutator de temă */}
@@ -113,7 +149,7 @@ export default function Layout() {
             <span>— Jurnal de Expediție Montană</span>
           </div>
           <p className={styles.footerMeta}>
-            MariaDB 11.4 · Express 5 REST API · React 19 · Proiect Tehnologii Web
+            JWT Auth · MariaDB 11.4 · Express 5 REST API · React 19 · Proiect Tehnologii Web
           </p>
         </div>
       </footer>

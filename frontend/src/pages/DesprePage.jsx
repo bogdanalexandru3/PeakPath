@@ -47,9 +47,9 @@ export default function DesprePage() {
                 <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
               </svg>
             </div>
-            <h3>Arhitectură SPA & Rute</h3>
+            <h3>Securitate JWT & Rute Private</h3>
             <p>
-              Navigare rapidă fără reîncărcare de pagină prin React Router, formular refolosibil pentru adăugare și editare și stilizare izolată cu CSS Modules.
+              Autentificare cu parole salvate ca hash <code>bcrypt</code> și token-uri JWT verificate pe server prin middleware, cu separarea completă a traseelor pe utilizator și rute private în React Router.
             </p>
           </div>
         </div>
@@ -62,6 +62,7 @@ export default function DesprePage() {
             <span className={styles.stackBadge}>React Router 7</span>
             <span className={styles.stackBadge}>CSS Modules</span>
             <span className={`${styles.stackBadge} ${styles.tealBadge}`}>Node.js & Express 5</span>
+            <span className={`${styles.stackBadge} ${styles.tealBadge}`}>JWT & bcryptjs</span>
             <span className={`${styles.stackBadge} ${styles.tealBadge}`}>MariaDB 11.4 (Docker)</span>
             <span className={`${styles.stackBadge} ${styles.tealBadge}`}>mysql2 Pool & SQL Parametrizat</span>
           </div>

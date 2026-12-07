@@ -52,7 +52,8 @@ Deschideți adresa afișată în terminal, de obicei `http://localhost:5173`. Pe
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
 
 ## Tabel de verificare - Etapa 1
 
@@ -227,7 +228,8 @@ and an about page, plus a 404 page. Component styles moved to CSS Modules.
 - [x] Stage 8: routing and detail page
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
 
 Jurnalul AI pentru Etapa 8 este în `ai-log/etapa-08.md`.
 
@@ -332,7 +334,8 @@ docker compose up -d
 ### Status
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
-- [ ] Stage 11: authentication with JWT
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
 
 Jurnalul AI pentru Etapa 10 este în `ai-log/etapa-10.md`.
 
@@ -360,6 +363,52 @@ Jurnalul AI pentru Etapa 10 este în `ai-log/etapa-10.md`.
 - [x] S10-R6 `.env` nu este pe GitHub, iar aplicația nu se conectează cu `root`.
 - [x] S10-R7 `docker compose up -d` pornește baza de date, iar `docker compose down -v` o resetează la datele de test.
 - [x] S10-R8 README-ul conține secțiunea etapei, iar `ai-log/etapa-10.md` este completat.
-- [ ] S10-R9 Commit-ul `Stage 10: MariaDB and full CRUD` este publicat pe GitHub.
+- [x] S10-R9 Commit-ul `Stage 10: MariaDB and full CRUD` este publicat pe GitHub.
+
+## Stage 11: authentication
+
+Register and login with hashed passwords (`bcryptjs`, cost 10) and JWT (`jsonwebtoken`). Every trail (`/trasee`) belongs to a user, and `user_id` always comes exclusively from the verified token (`req.user.id`), never from the request body or query string. Routes under `/trasee` are protected by the `requireAuth` middleware, while `/auth/*`, `/masive`, and `/health` remain accessible for authentication, shared mountain massifs, and health checks. The server refuses to start if `JWT_SECRET` is missing or shorter than 32 characters.
+
+Demo accounts (after resetting the database with `docker compose down -v && docker compose up -d`):
+- `ana@peakpath.local` / `parola123` (10 trasee montane)
+- `bogdan@peakpath.local` / `parola123` (10 trasee montane separate)
+
+Generate a random `JWT_SECRET` for `backend/.env`:
+```sh
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+### Status
+- [x] Stage 10: MariaDB and full CRUD
+- [x] Stage 11: authentication with JWT
+- [ ] Stage 12: Docker Compose
+
+Jurnalul AI pentru Etapa 11 este în `ai-log/etapa-11.md`.
+
+## Tabel de verificare - Etapa 11
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S11-R1 | register creates an account; password stored only as a bcrypt hash | [backend/src/routes/auth.js#L28-L63](backend/src/routes/auth.js#L28-L63) | `SELECT id, email, parola_hash FROM users` |
+| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | [backend/src/routes/auth.js#L65-L83](backend/src/routes/auth.js#L65-L83) | wrong password, unknown email |
+| S11-R3 | protected route returns 401 without token | [backend/src/app.js#L23-L24](backend/src/app.js#L23-L24), [backend/src/middleware/auth.js#L4-L20](backend/src/middleware/auth.js#L4-L20) | `curl` without `Authorization` header or with invalid token |
+| S11-R4 | two users see different lists | [backend/src/routes/trasee.js#L48-L55](backend/src/routes/trasee.js#L48-L55) (`req.user.id`), [database/schema.sql#L64-L70](database/schema.sql#L64-L70) | log in as Ana, then Bogdan |
+| S11-R5 | another user's item gives 404 on read, update and delete | [backend/src/routes/trasee.js#L25-L46](backend/src/routes/trasee.js#L25-L46) (`loadTraseu`), [backend/src/routes/trasee.js#L93-L126](backend/src/routes/trasee.js#L93-L126) | `curl` with Ana's token on Bogdan's trail id |
+| S11-R6 | `user_id` comes only from `req.user.id` | [backend/src/routes/trasee.js#L7-L126](backend/src/routes/trasee.js#L7-L126) | search for `DEMO_USER_ID`, `req.body.user_id` |
+| S11-R7 | refresh keeps the session, logout closes it | [frontend/src/auth/AuthContext.jsx#L11-L37](frontend/src/auth/AuthContext.jsx#L11-L37), [frontend/src/auth/ProtectedRoute.jsx](frontend/src/auth/ProtectedRoute.jsx), [frontend/src/components/Layout.jsx#L30-L33](frontend/src/components/Layout.jsx#L30-L33) | refresh, then `Ieșire` |
+| S11-R8 | README Stage 11 section + AI log | [README.md#stage-11-authentication](README.md#stage-11-authentication), [ai-log/etapa-11.md](ai-log/etapa-11.md) | read |
+| S11-R9 | commit “Stage 11” pushed | [GitHub commit history](https://github.com/bogdanalexandru3/PeakPath/commits/main) | commit history |
+
+## Lista de verificare - Etapa 11
+
+- [x] S11-R1 Înregistrarea creează cont, iar în baza de date parola apare doar ca hash, care începe cu `$2b$` (verificat cu `docker compose exec db mariadb ...`).
+- [x] S11-R2 Autentificarea cu date greșite răspunde `401`, cu un mesaj care nu spune ce anume a fost greșit.
+- [x] S11-R3 Fără token, ruta protejată (`/trasee`) răspunde `401` (verificat cu `curl`/Node).
+- [x] S11-R4 Doi utilizatori văd liste diferite.
+- [x] S11-R5 Un utilizator primește `404` pentru elementul altuia, la citire, la modificare și la ștergere.
+- [x] S11-R6 În cod, `user_id` vine doar din `req.user.id`.
+- [x] S11-R7 Reîncărcarea paginii păstrează sesiunea, iar butonul `Ieșire` o închide.
+- [x] S11-R8 README-ul conține secțiunea etapei, iar `ai-log/etapa-11.md` este completat.
+- [ ] S11-R9 Commit-ul `Stage 11: authentication with JWT` este publicat pe GitHub.
 
 

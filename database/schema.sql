@@ -1,4 +1,4 @@
--- Schema PeakPath, Etapa 10
+-- Schema PeakPath, Etapa 11
 -- Rulează automat la prima pornire a containerului de MariaDB
 -- (montat în /docker-entrypoint-initdb.d prin docker-compose.yml)
 
@@ -61,11 +61,14 @@ INSERT INTO masive (nume) VALUES
   ('Munții Apuseni'),
   ('Ceahlău');
 
--- Etapa 10: utilizator demo; autentificarea vine în Etapa 11 (parola nu este folosită încă)
-INSERT INTO users (id, nume, email, parola_hash)
-VALUES (1, 'Utilizator Demo', 'demo@peakpath.local', 'not-set-until-s11');
+-- Utilizatori demo, parola pentru amândoi: parola123 (hash bcrypt, cost 10, salt-uri diferite)
+INSERT INTO users (id, nume, email, parola_hash) VALUES
+  (1, 'Ana Demo', 'ana@peakpath.local',
+   '$2b$10$CvkVlwjpNyFr4VwPejl8mOvzlyz0WZG4Lv6kIZfUFJF4zWOy7VcxC'),
+  (2, 'Bogdan Demo', 'bogdan@peakpath.local',
+   '$2b$10$J17YluFV107zKGUPWjZgXeeoLeAuFCBDOafPPjHhA/N.88hWuBSVy');
 
--- Date inițiale: trasee montane PeakPath
+-- Date inițiale: trasee montane separate pe utilizator (10 pentru Ana, 10 pentru Bogdan)
 INSERT INTO trasee (
   user_id, masiv_id, titlu, parcurs, dificultate,
   durata, diferenta_nivel, altitudine_max, sezon_optim, echipament, descriere
@@ -125,67 +128,67 @@ INSERT INTO trasee (
     'Traseu montan de o frumusețe sălbatică între Bâlea Lac și căldarea glaciară Călțun. Lacul străjuiește la poalele abruptului Negoiului, oferind un peisaj autentic de înaltă altitudine carpatină.'
   ),
   (
-    1, 5, 'Vârful Parângu Mare', FALSE, 'dificil',
-    '7 — 9 ore', '+1100 m / -1100 m', '2519 m (Cel mai înalt vârf din Parâng)', 'Iulie — Octombrie',
-    'Bocanci tehnici de anduranță, jachetă antivânt și fleece călduros, bețe telescopice, minim 3L apă, gustări energizante',
-    'Traseu de creastă alpină veritabilă pe culmea Parângului, traversând Vârful Cârja (2405 m) și custuri ascuțite până pe Parângu Mare, cu vedere panoramică asupra lacurilor glaciare Mija și Roșiile.'
-  ),
-  (
-    1, 5, 'Căldarea Glaciară și Lacul Gâlcescu', TRUE, 'mediu',
-    '5 — 6.5 ore', '+700 m / -700 m', '2150 m (Pasul Păcile)', 'Iunie — Octombrie',
-    'Bocanci impermeabili de munte, bețe de trekking, jachetă de ploaie, filtru/pastile de apă, trusă de prim-ajutor',
-    'O drumeție de vis în Parângul gorjean către cel mai întins lac glaciar din masiv (3.2 ha). Zona este rezervație naturală de o sălbăticie rară, înconjurată de jnepeniș, cascade repezi și zade seculare.'
-  ),
-  (
-    1, 5, 'Vârful Păpușa și Pasul Urdele', TRUE, 'ușor',
-    '2 — 3 ore', '+350 m / -350 m', '2135 m (Vârful Păpușa)', 'Mai — Octombrie (în sezonul Transalpinei)',
-    'Pantofi tehnici de trekking sau bocanci ușori, jachetă windstopper, apă 1.5L, cremă de protecție solară',
-    'Traseu accesibil și extrem de fotogenic cu plecare de pe Transalpina din zona Rânca. Oferă o priveliște de 360 de grade asupra reliefului montan din Gorj, Vâlcea și creasta Parângului.'
-  ),
-  (
-    1, 6, 'Cheile Sohodolului', TRUE, 'ușor',
-    '2 — 3 ore', '+150 m', '450 m', 'Tot timpul anului (recomandat primăvara și toamna)',
-    'Încălțăminte confortabilă de plimbare sau pantofi sport, apă 1L, aparat foto, ochelari de soare',
-    'Una dintre marile comori carstice ale județului Gorj. Râul Sohodol străpunge pereți masivi de calcar, dăltuind peșteri uimitoare (Peștera Popii), tunele naturale și faimoasa arcadă de piatră „Nările”.'
-  ),
-  (
-    1, 7, 'Cheile Oltețului și Peștera Polovragi', FALSE, 'ușor',
-    '2 — 2.5 ore', '+180 m', '670 m', 'Tot timpul anului',
-    'Încălțăminte sport cu aderență bună, jachetă ușoară pentru răcoarea din interiorul peșterii (9°C constant), apă',
-    'Cele mai înguste chei săpate în stâncă din Europa, unde pereții verticali se apropie la doar 3-4 metri deasupra apelor învolburate ale Oltețului. Drumeția include Peștera lui Zamolxe și mănăstirea Polovragi din Gorj.'
-  ),
-  (
-    1, 8, 'Lacul Bucura și Vârful Peleaga', FALSE, 'dificil',
-    '8 — 10 ore', '+1150 m / -1150 m', '2509 m (Vârful Peleaga)', 'Iulie — Septembrie',
-    'Bocanci tehnici de stâncă, jachetă hardshell impermeabilă, trusă de prim-ajutor, bețe de trekking, minim 2.5L apă',
-    'Inima Parcului Național Retezat. Plecând de la Poiana Pelegii, traseul ajunge la magnificul Lac Bucura (cel mai mare lac glaciar din România) și urcă pe acoperișul Retezatului, Vârful Peleaga.'
-  ),
-  (
-    1, 9, 'Circuitul Cetăților Ponorului', TRUE, 'mediu',
-    '4.5 — 6 ore', '+450 m / -450 m', '1100 m', 'Iunie — Octombrie (exclusiv pe vreme uscată)',
-    'Bocanci impermeabili cu aderență ridicată pe stâncă umedă, lanternă frontală performantă, mănuși pentru cabluri',
-    'Cea mai grandioasă formațiune carstic-speologică a României. Trei doline gigantice, un portal monumental de piatră înalt de peste 70 de metri, balcoane aeriene deasupra prăpastiei și un râu subteran impunător.'
-  ),
-  (
-    1, 10, 'Vârful Toaca și Cascada Duruitoarea', FALSE, 'mediu',
-    '5.5 — 7 ore', '+1050 m / -1050 m', '1904 m (Vârful Toaca)', 'Mai — Octombrie',
-    'Bocanci de drumeție montană, bețe telescopice, jachetă impermeabilă și antivânt, 2L apă, pelerină',
-    'Pe muntele sacru Ceahlău: traseul vizitează spectaculoasa Cascadă Duruitoarea (cădere de 25m), traversează păduri bătrâne de brad și culminează cu ascensiunea celor peste 500 de trepte ale scării metalice spre Vârful Toaca.'
-  ),
-  (
-    1, 7, 'Cascada Scoruș', TRUE, 'ușor',
-    '1.5 — 2 ore', '+220 m', '700 m', 'Aprilie — Noiembrie (magnifică primăvara)',
-    'Pantofi sport de drumeție sau bocanci ușori, foiță subțire impermeabilă, apă 1L',
-    'O incursiune plăcută și răcoroasă prin pădurea de fag din valea pârâului Bucureasa. Cascada Scoruș este considerată cea mai înaltă cascadă cu cădere unică de apă din țară (peste 100 de metri înălțime totală).'
-  ),
-  (
     1, NULL, 'Plimbare de recunoaștere fără masiv', FALSE, 'ușor',
     '2 — 3 ore', '+250 m', '950 m', 'Tot timpul anului',
     'Încălțăminte comodă de drumeție, apă 1L, jachetă ușoară',
     'Traseu de antrenament fără masiv alocat, inclus pentru a ilustra păstrarea înregistrărilor cu categorie NULL prin LEFT JOIN.'
   ),
   (
-    1, 5, 'Cheile Jiețului și Valea Mija', FALSE, 'ușor',
+    2, 5, 'Vârful Parângu Mare', FALSE, 'dificil',
+    '7 — 9 ore', '+1100 m / -1100 m', '2519 m (Cel mai înalt vârf din Parâng)', 'Iulie — Octombrie',
+    'Bocanci tehnici de anduranță, jachetă antivânt și fleece călduros, bețe telescopice, minim 3L apă, gustări energizante',
+    'Traseu de creastă alpină veritabilă pe culmea Parângului, traversând Vârful Cârja (2405 m) și custuri ascuțite până pe Parângu Mare, cu vedere panoramică asupra lacurilor glaciare Mija și Roșiile.'
+  ),
+  (
+    2, 5, 'Căldarea Glaciară și Lacul Gâlcescu', TRUE, 'mediu',
+    '5 — 6.5 ore', '+700 m / -700 m', '2150 m (Pasul Păcile)', 'Iunie — Octombrie',
+    'Bocanci impermeabili de munte, bețe de trekking, jachetă de ploaie, filtru/pastile de apă, trusă de prim-ajutor',
+    'O drumeție de vis în Parângul gorjean către cel mai întins lac glaciar din masiv (3.2 ha). Zona este rezervație naturală de o sălbăticie rară, înconjurată de jnepeniș, cascade repezi și zade seculare.'
+  ),
+  (
+    2, 5, 'Vârful Păpușa și Pasul Urdele', TRUE, 'ușor',
+    '2 — 3 ore', '+350 m / -350 m', '2135 m (Vârful Păpușa)', 'Mai — Octombrie (în sezonul Transalpinei)',
+    'Pantofi tehnici de trekking sau bocanci ușori, jachetă windstopper, apă 1.5L, cremă de protecție solară',
+    'Traseu accesibil și extrem de fotogenic cu plecare de pe Transalpina din zona Rânca. Oferă o priveliște de 360 de grade asupra reliefului montan din Gorj, Vâlcea și creasta Parângului.'
+  ),
+  (
+    2, 6, 'Cheile Sohodolului', TRUE, 'ușor',
+    '2 — 3 ore', '+150 m', '450 m', 'Tot timpul anului (recomandat primăvara și toamna)',
+    'Încălțăminte confortabilă de plimbare sau pantofi sport, apă 1L, aparat foto, ochelari de soare',
+    'Una dintre marile comori carstice ale județului Gorj. Râul Sohodol străpunge pereți masivi de calcar, dăltuind peșteri uimitoare (Peștera Popii), tunele naturale și faimoasa arcadă de piatră „Nările”.'
+  ),
+  (
+    2, 7, 'Cheile Oltețului și Peștera Polovragi', FALSE, 'ușor',
+    '2 — 2.5 ore', '+180 m', '670 m', 'Tot timpul anului',
+    'Încălțăminte sport cu aderență bună, jachetă ușoară pentru răcoarea din interiorul peșterii (9°C constant), apă',
+    'Cele mai înguste chei săpate în stâncă din Europa, unde pereții verticali se apropie la doar 3-4 metri deasupra apelor învolburate ale Oltețului. Drumeția include Peștera lui Zamolxe și mănăstirea Polovragi din Gorj.'
+  ),
+  (
+    2, 8, 'Lacul Bucura și Vârful Peleaga', FALSE, 'dificil',
+    '8 — 10 ore', '+1150 m / -1150 m', '2509 m (Vârful Peleaga)', 'Iulie — Septembrie',
+    'Bocanci tehnici de stâncă, jachetă hardshell impermeabilă, trusă de prim-ajutor, bețe de trekking, minim 2.5L apă',
+    'Inima Parcului Național Retezat. Plecând de la Poiana Pelegii, traseul ajunge la magnificul Lac Bucura (cel mai mare lac glaciar din România) și urcă pe acoperișul Retezatului, Vârful Peleaga.'
+  ),
+  (
+    2, 9, 'Circuitul Cetăților Ponorului', TRUE, 'mediu',
+    '4.5 — 6 ore', '+450 m / -450 m', '1100 m', 'Iunie — Octombrie (exclusiv pe vreme uscată)',
+    'Bocanci impermeabili cu aderență ridicată pe stâncă umedă, lanternă frontală performantă, mănuși pentru cabluri',
+    'Cea mai grandioasă formațiune carstic-speologică a României. Trei doline gigantice, un portal monumental de piatră înalt de peste 70 de metri, balcoane aeriene deasupra prăpastiei și un râu subteran impunător.'
+  ),
+  (
+    2, 10, 'Vârful Toaca și Cascada Duruitoarea', FALSE, 'mediu',
+    '5.5 — 7 ore', '+1050 m / -1050 m', '1904 m (Vârful Toaca)', 'Mai — Octombrie',
+    'Bocanci de drumeție montană, bețe telescopice, jachetă impermeabilă și antivânt, 2L apă, pelerină',
+    'Pe muntele sacru Ceahlău: traseul vizitează spectaculoasa Cascadă Duruitoarea (cădere de 25m), traversează păduri bătrâne de brad și culminează cu ascensiunea celor peste 500 de trepte ale scării metalice spre Vârful Toaca.'
+  ),
+  (
+    2, 7, 'Cascada Scoruș', TRUE, 'ușor',
+    '1.5 — 2 ore', '+220 m', '700 m', 'Aprilie — Noiembrie (magnifică primăvara)',
+    'Pantofi sport de drumeție sau bocanci ușori, foiță subțire impermeabilă, apă 1L',
+    'O incursiune plăcută și răcoroasă prin pădurea de fag din valea pârâului Bucureasa. Cascada Scoruș este considerată cea mai înaltă cascadă cu cădere unică de apă din țară (peste 100 de metri înălțime totală).'
+  ),
+  (
+    2, 5, 'Cheile Jiețului și Valea Mija', FALSE, 'ușor',
     '2 — 3 ore', '+300 m', '1100 m', 'Tot timpul anului',
     'Pantofi de trekking cu talpă profilată, jachetă antivânt lejeră, apă 1L, cameră foto',
     'Defileu spectaculos săpat în stâncă de apele Jiețului la granița dintre Parâng și Vâlcan. Pereții abrupți de calcar, ochiurile limpezi de păstrăv și cascadele mici creează o atmosferă de sălbăticie relaxantă.'

@@ -1,0 +1,110 @@
+.page {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 20px 0;
+}
+
+.wrap {
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.header {
+    margin-bottom: 1.35rem;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--pine-emerald);
+    margin-bottom: 0.35rem;
+}
+
+.subtitle {
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-color);
+}
+
+.form input {
+    padding: 11px 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 400;
+    background: var(--card-bg);
+    color: var(--text-color);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form input:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--pine-emerald-soft);
+}
+
+.form input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.75;
+}
+
+.submitBtn {
+    width: 100%;
+    margin-top: 4px;
+    padding: 0.82rem 1.3rem;
+    border-radius: 12px;
+}
+
+.alt {
+    margin-top: 18px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.alt a {
+    font-weight: 600;
+}
+
+.demo {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.demo strong {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.demo code {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--pine-emerald);
+}
